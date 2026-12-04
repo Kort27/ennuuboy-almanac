@@ -1,0 +1,2369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ennuuboy Almanac — PH Fragrance Houses Directory &amp; TikTok Review Ledger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* ==========================================================================
+       SPROUT LANDS 32-BIT PIXEL-ART THEME TOKENS (LIGHT & DARK ONLY)
+       ========================================================================== */
+    :root,
+    [data-theme="light"] {
+      --grass-base: #88b849;
+      --grass-shadow: #6a9933;
+      --grass-highlight: #a1cf5d;
+      --wood-dark: #4a2810;
+      --wood-mid: #8f5722;
+      --wood-light: #b37433;
+      --wood-highlight: #d49a5a;
+      --parchment-bg: #f7ebd2;
+      --parchment-panel: #eddab7;
+      --parchment-dark: #d9be91;
+      --text-ink: #351d0d;
+      --text-muted: #6b4528;
+      --accent-gold: #f5b041;
+      --accent-gold-dark: #c98212;
+      --accent-leaf: #558b2f;
+      --accent-berry: #d84315;
+      --pixel-shadow: rgba(42, 22, 9, 0.36);
+    }
+
+    [data-theme="dark"] {
+      --grass-base: #15100c;
+      --grass-shadow: #0d0907;
+      --grass-highlight: #221911;
+      --wood-dark: #15100c;
+      --wood-mid: #3b2413;
+      --wood-light: #59371d;
+      --wood-highlight: #7a4c28;
+      --parchment-bg: #221911;
+      --parchment-panel: #2c2016;
+      --parchment-dark: #19120c;
+      --text-ink: #f7ebd2;
+      --text-muted: #cbb58e;
+      --accent-gold: #ffca3a;
+      --accent-gold-dark: #d89b18;
+      --accent-leaf: #7cb342;
+      --accent-berry: #ff595e;
+      --pixel-shadow: rgba(0, 0, 0, 0.65);
+    }
+
+    * {
+      box-sizing: border-box;
+      image-rendering: pixelated;
+    }
+
+    body {
+      font-family: 'Silkscreen', 'VT323', monospace;
+      background-color: var(--grass-base);
+      color: var(--text-ink);
+      margin: 0;
+      min-height: 100vh;
+      background-image:
+        radial-gradient(var(--grass-highlight) 2px, transparent 2px),
+        radial-gradient(var(--grass-shadow) 2px, var(--grass-base) 2px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .font-pixel-display {
+      font-family: 'Press Start 2P', monospace;
+      line-height: 1.5;
+    }
+
+    .font-pixel-body {
+      font-family: 'Silkscreen', monospace;
+      line-height: 1.45;
+    }
+
+    .font-vt {
+      font-family: 'VT323', monospace;
+      letter-spacing: 0.03em;
+    }
+
+    /* Pixel-Framed Wooden & Parchment Containers */
+    .pixel-wood-box {
+      background-color: var(--wood-mid);
+      border: 4px solid var(--wood-dark);
+      box-shadow:
+        inset 0 4px 0 0 var(--wood-light),
+        inset 0 -4px 0 0 var(--wood-dark),
+        0 6px 0 0 var(--pixel-shadow);
+      border-radius: 6px;
+    }
+
+    .pixel-parchment {
+      background-color: var(--parchment-bg);
+      border: 4px solid var(--wood-dark);
+      box-shadow:
+        inset 0 0 0 3px var(--parchment-dark),
+        0 6px 0 0 var(--pixel-shadow);
+      border-radius: 6px;
+    }
+
+    .pixel-panel-inner {
+      background-color: var(--parchment-panel);
+      border: 3px solid var(--wood-light);
+      box-shadow: inset 0 2px 0 0 var(--parchment-bg);
+      border-radius: 4px;
+    }
+
+    .pixel-card {
+      background-color: var(--parchment-bg);
+      border: 3px solid var(--wood-dark);
+      box-shadow:
+        inset 0 -3px 0 0 var(--parchment-dark),
+        0 4px 0 0 var(--pixel-shadow);
+      border-radius: 6px;
+      transition: transform 0.08s steps(2), border-color 0.08s steps(2);
+      cursor: pointer;
+    }
+
+    .pixel-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-gold-dark);
+    }
+
+    .pixel-card.selected {
+      background-color: var(--parchment-panel);
+      border-color: var(--accent-leaf);
+      box-shadow:
+        inset 0 0 0 3px var(--accent-gold),
+        0 5px 0 0 var(--pixel-shadow);
+    }
+
+    /* Tactile Pixel Buttons */
+    .pixel-btn {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.6rem;
+      padding: 0.55rem 0.8rem;
+      border: 3px solid var(--wood-dark);
+      border-radius: 4px;
+      box-shadow:
+        inset 0 3px 0 0 rgba(255, 255, 255, 0.35),
+        inset 0 -3px 0 0 rgba(0, 0, 0, 0.28),
+        0 3px 0 0 var(--wood-dark);
+      transition: transform 0.06s steps(2);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      user-select: none;
+      text-decoration: none;
+    }
+
+    .pixel-btn:active {
+      transform: translateY(3px);
+      box-shadow: inset 0 2px 0 0 rgba(0, 0, 0, 0.28);
+    }
+
+    .pixel-btn-gold {
+      background-color: var(--accent-gold);
+      color: #2b180c;
+    }
+    .pixel-btn-gold:hover {
+      filter: brightness(1.06);
+    }
+
+    .pixel-btn-leaf {
+      background-color: var(--accent-leaf);
+      color: #f7ebd2;
+    }
+    .pixel-btn-leaf:hover {
+      filter: brightness(1.08);
+    }
+
+    .pixel-btn-parchment {
+      background-color: var(--parchment-panel);
+      color: var(--text-ink);
+    }
+    .pixel-btn-parchment.active-filter,
+    .pixel-btn-parchment.active-tab {
+      background-color: var(--accent-leaf);
+      color: #f7ebd2;
+    }
+
+    /* Pixel Meter Bars */
+    .pixel-meter-track {
+      height: 15px;
+      background-color: var(--parchment-dark);
+      border: 3px solid var(--wood-dark);
+      border-radius: 3px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .pixel-meter-fill {
+      height: 100%;
+      transition: width 0.25s steps(10);
+      background-image: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 8px,
+        rgba(0, 0, 0, 0.16) 8px,
+        rgba(0, 0, 0, 0.16) 10px
+      );
+    }
+
+    .pixel-input {
+      background-color: var(--parchment-bg);
+      color: var(--text-ink);
+      border: 3px solid var(--wood-dark);
+      box-shadow: inset 0 3px 0 0 var(--parchment-dark);
+      border-radius: 4px;
+      padding: 0.45rem 0.7rem;
+      font-family: 'Silkscreen', monospace;
+      font-size: 0.72rem;
+      outline: none;
+    }
+    .pixel-input:focus {
+      border-color: var(--accent-gold-dark);
+    }
+
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--parchment-dark);
+      border-left: 2px solid var(--wood-dark);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--wood-mid);
+      border: 2px solid var(--wood-dark);
+      border-radius: 3px;
+    }
+
+    @keyframes pixelBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+    .animate-bob {
+      animation: pixelBob 1.8s steps(2) infinite;
+    }
+
+    /* Silent Visual-Only Pixel Mist Spritz Animation */
+    @keyframes mistFloat {
+      0% { opacity: 1; transform: translate(0, 0) scale(0.85); }
+      60% { opacity: 0.92; transform: translate(var(--mx, 28px), var(--my, -18px)) scale(1.15); }
+      100% { opacity: 0; transform: translate(calc(var(--mx, 28px) * 1.65), calc(var(--my, -18px) * 1.65)) scale(1.4); }
+    }
+    .mist-particle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      pointer-events: none;
+      z-index: 20;
+      animation: mistFloat 0.72s steps(5) forwards;
+    }
+  </style>
+</head>
+<body data-theme="light" class="p-2 sm:p-4 flex flex-col min-h-screen">
+
+  <!-- ========================================================================
+       1. TOP WOODEN SIGNPOST HEADER (ENNUUBOY ALMANAC + TABS + LIGHT/DARK)
+       ======================================================================== -->
+  <header class="pixel-wood-box p-3 sm:p-4 mb-3 text-[#f7ebd2]">
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <!-- Brand Signpost Logo & Title -->
+      <div class="flex items-center gap-3">
+        <div id="headerLogoSlot" class="w-12 h-12 sm:w-14 sm:h-14 bg-[#f7ebd2] border-4 border-[#4a2810] rounded flex items-center justify-center shrink-0 animate-bob shadow-md">
+          <!-- Zenin Flared-Cap 32-Bit Emblem -->
+        </div>
+        <div>
+          <h1 class="font-pixel-display text-xs sm:text-base md:text-lg text-[#ffca3a] drop-shadow-[2px_2px_0_#4a2810]">
+            Ennuuboy Almanac
+          </h1>
+          <p class="font-vt text-lg sm:text-xl text-[#eddab7] leading-tight mt-0.5">
+            PH Fragrance Houses Directory &amp; TikTok Review Ledger
+          </p>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs + About This Site + Light/Dark Theme Buttons -->
+      <div class="flex items-center gap-2 flex-wrap self-start lg:self-center">
+        <nav class="flex items-center bg-[#4a2810] p-1 rounded border-2 border-[#d49a5a] gap-1" aria-label="Primary Almanac Views">
+          <button id="tabCatalogBtn" data-tab="catalog" class="almanac-tab-btn pixel-btn pixel-btn-parchment active-tab text-[8.5px] sm:text-[9px] py-1.5 px-2.5">
+            &#129518; CATALOG
+          </button>
+          <button id="tabHousesBtn" data-tab="houses" class="almanac-tab-btn pixel-btn pixel-btn-parchment text-[8.5px] sm:text-[9px] py-1.5 px-2.5">
+            &#127968; FRAGRANCE HOUSES
+          </button>
+        </nav>
+
+        <button id="openAboutModalBtn" class="pixel-btn pixel-btn-gold text-[8.5px] sm:text-[9.5px] py-2 px-3">
+          &#128220; ABOUT THIS SITE
+        </button>
+
+        <div class="flex items-center bg-[#4a2810] p-1 rounded border-2 border-[#d49a5a] gap-1" title="Switch Light or Dark Mode">
+          <button data-set-theme="light" class="theme-btn px-2.5 py-1.5 rounded text-[9px] font-pixel-display bg-[#88b849] text-[#221911]">
+            &#9728; LIGHT
+          </button>
+          <button data-set-theme="dark" class="theme-btn px-2.5 py-1.5 rounded text-[9px] font-pixel-display text-[#f7ebd2] hover:bg-[#8f5722]">
+            &#9790; DARK
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Status Strip: Affiliate Disclosure + Live Count -->
+    <div class="mt-3 pt-2 border-t-2 border-[#4a2810] flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[11px] text-[#eddab7]">
+      <div class="flex items-center gap-1.5">
+        <span class="inline-block w-2.5 h-2.5 bg-[#ffca3a] border border-[#4a2810] shrink-0"></span>
+        <span>
+          <strong>Affiliate Disclosure:</strong> Some links on this site are affiliate links that help support this project at no extra cost to you!
+        </span>
+      </div>
+      <div class="font-vt text-base sm:text-lg text-[#ffca3a] shrink-0">
+        72 Scents &bull; 1 House: Zenin Perfumes
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       2. CATALOG TAB VIEW (3-COLUMN WORKSPACE: SIDEBAR + SHELF + ALMANAC)
+       ======================================================================== -->
+  <main id="catalogView" class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
+
+    <!-- Left Sidebar: Search, Sort, Series, Accord/Note Filter -->
+    <aside class="lg:col-span-3 pixel-parchment p-3 flex flex-col gap-3">
+      <div class="pixel-panel-inner p-2.5 space-y-2.5">
+        <h2 class="font-pixel-display text-[9.5px] flex items-center gap-1.5">
+          <span id="searchHeaderIconSlot"></span>
+          <span>SEARCH &amp; SORT</span>
+        </h2>
+
+        <div class="relative flex items-center">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search scent, OG, or note..."
+            class="pixel-input w-full pr-8"
+          />
+          <button
+            id="clearSearchBtn"
+            title="Clear search"
+            class="hidden absolute right-2 text-[8px] font-pixel-display px-1.5 py-0.5 rounded bg-[#d49a5a] text-[#351d0d]"
+          >
+            X
+          </button>
+        </div>
+
+        <div>
+          <label for="sortSelect" class="block font-pixel-display text-[7.5px] text-[var(--text-muted)] mb-1">
+            SORT BY
+          </label>
+          <select id="sortSelect" class="pixel-input w-full py-1.5">
+            <option value="featured">Featured Order</option>
+            <option value="longevity">Highest Longevity</option>
+            <option value="sillage">Highest Sillage</option>
+            <option value="projection">Highest Projection</option>
+            <option value="nameAsc">Name: A &rarr; Z</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Zenin Series Filter -->
+      <div class="pixel-panel-inner p-2.5">
+        <h2 class="font-pixel-display text-[9.5px] mb-2 flex items-center gap-1.5">
+          <span id="sproutIconSlot"></span>
+          <span>ZENIN SERIES</span>
+        </h2>
+        <div id="seriesFilterList" class="flex flex-col gap-1.5">
+          <button data-series="ALL" class="series-filter-btn pixel-btn pixel-btn-parchment active-filter justify-between text-[8px] py-2 px-2.5 text-left">
+            <span>All Zenin</span>
+            <span class="px-1.5 py-0.5 rounded bg-black/15 text-[7.5px]">72</span>
+          </button>
+          <button data-series="Saiko Series" class="series-filter-btn pixel-btn pixel-btn-parchment justify-between text-[8px] py-2 px-2.5 text-left">
+            <span>Saiko Series</span>
+            <span class="px-1.5 py-0.5 rounded bg-black/15 text-[7.5px]">13</span>
+          </button>
+          <button data-series="Classic Line Batch 1" class="series-filter-btn pixel-btn pixel-btn-parchment justify-between text-[8px] py-2 px-2.5 text-left">
+            <span>Classic Line Batch 1</span>
+            <span class="px-1.5 py-0.5 rounded bg-black/15 text-[7.5px]">40</span>
+          </button>
+          <button data-series="Classic Line Batch 2" class="series-filter-btn pixel-btn pixel-btn-parchment justify-between text-[8px] py-2 px-2.5 text-left">
+            <span>Classic Line Batch 2</span>
+            <span class="px-1.5 py-0.5 rounded bg-black/15 text-[7.5px]">19</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Scent Vibe / Accord Filter -->
+      <div class="pixel-panel-inner p-2.5">
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="font-pixel-display text-[9.5px]">ACCORD / VIBE</h2>
+          <button id="resetFiltersBtn" class="hidden font-pixel-display text-[7px] text-[var(--accent-berry)] underline cursor-pointer">
+            RESET
+          </button>
+        </div>
+        <div id="vibeFilterList" class="flex flex-wrap gap-1.5">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </aside>
+
+    <!-- Center Fragrance Shelf -->
+    <section class="lg:col-span-4 pixel-parchment p-3 flex flex-col gap-3 lg:max-h-[calc(100vh-150px)] lg:overflow-y-auto">
+      <div class="flex items-center justify-between border-b-2 border-[var(--wood-mid)] pb-1.5">
+        <h2 class="font-pixel-display text-[9.5px]">FRAGRANCE SHELF</h2>
+        <span class="font-vt text-base font-bold text-[var(--text-muted)]" id="shelfSummaryText">
+          72 of 72 scents
+        </span>
+      </div>
+
+      <div id="fragranceGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- Right Fragrance Almanac Detail Pane -->
+    <section id="detailPanel" class="lg:col-span-5 pixel-parchment p-3 sm:p-4 flex flex-col gap-3 lg:max-h-[calc(100vh-150px)] lg:overflow-y-auto">
+      <!-- Populated dynamically -->
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       3. FRAGRANCE HOUSES TAB VIEW (ONLY ZENIN PERFUMES FOR NOW)
+       ======================================================================== -->
+  <section id="housesView" class="hidden flex-1 pixel-parchment p-4 sm:p-5 space-y-4">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b-4 border-[var(--wood-dark)] pb-3">
+      <div>
+        <h2 class="font-pixel-display text-xs sm:text-sm">FRAGRANCE HOUSES</h2>
+        <p class="font-vt text-lg text-[var(--text-muted)] mt-0.5">
+          PH local houses currently indexed in Ennuuboy Almanac
+        </p>
+      </div>
+      <span class="font-pixel-display text-[8px] px-2.5 py-1.5 rounded bg-[var(--parchment-panel)] border-2 border-[var(--wood-dark)] self-start sm:self-auto">
+        1 HOUSE ACTIVE
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <!-- Only House: Zenin Perfumes -->
+      <article class="pixel-panel-inner p-4 flex flex-col justify-between gap-4">
+        <div class="flex items-start gap-3.5">
+          <div class="w-16 h-20 shrink-0 bg-[var(--parchment-bg)] border-3 border-[var(--wood-dark)] rounded p-1.5 flex items-center justify-center">
+            <span id="zeninHouseCrestSlot" class="w-full h-full flex items-center justify-center"></span>
+          </div>
+          <div class="space-y-1.5 min-w-0">
+            <span class="font-pixel-display text-[7.5px] px-2 py-0.5 rounded bg-[var(--accent-leaf)] text-[#f7ebd2] inline-block">
+              FEATURED HOUSE
+            </span>
+            <h3 class="font-pixel-display text-xs sm:text-sm leading-snug">
+              Zenin Perfumes
+            </h3>
+            <p class="text-xs font-bold text-[var(--text-muted)]">@zeninperfume</p>
+            <p class="text-xs leading-relaxed">
+              Japanese-inspired extrait &amp; EDP line featuring Saiko Series (13 scents), Classic Line Batch 1 (40 scents), and Classic Line Batch 2 (19 scents).
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 text-center bg-[var(--parchment-bg)] border-2 border-[var(--wood-mid)] rounded p-2">
+          <div>
+            <div class="font-pixel-display text-[9px] text-[var(--accent-leaf)]">72</div>
+            <div class="text-[10px] text-[var(--text-muted)]">SCENTS</div>
+          </div>
+          <div>
+            <div class="font-pixel-display text-[9px] text-[var(--accent-gold-dark)]">3</div>
+            <div class="text-[10px] text-[var(--text-muted)]">BATCHES</div>
+          </div>
+          <div>
+            <div class="font-pixel-display text-[9px]">50ML</div>
+            <div class="text-[10px] text-[var(--text-muted)]">FLACON</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button id="browseZeninCatalogBtn" class="pixel-btn pixel-btn-leaf flex-1 text-[8.5px] py-2.5">
+            &#129518; VIEW ALL 72 ZENIN SCENTS
+          </button>
+          <a
+            href="https://vt.tiktok.com/ZS95BNJsxyc2b-kdMzx/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="pixel-btn pixel-btn-gold text-[8.5px] py-2.5"
+          >
+            &#128722; TIKTOK SHOP
+          </a>
+        </div>
+      </article>
+
+      <!-- Future PH Houses Placeholder Card -->
+      <article class="pixel-panel-inner p-4 flex flex-col justify-center items-center text-center gap-2 border-dashed opacity-90">
+        <span class="font-pixel-display text-[9px] text-[var(--text-muted)]">MORE PH HOUSES COMING SOON</span>
+        <p class="text-xs text-[var(--text-muted)] max-w-sm leading-relaxed">
+          Currently focusing on Zenin Perfumes (@zeninperfume) first. Additional PH fragrance houses will appear here as they are added to Ennuuboy Almanac.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       4. ABOUT THIS SITE MODAL (ENNUUBOY'S MESSAGE)
+       ======================================================================== -->
+  <div id="aboutModal" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-3 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle">
+    <div class="pixel-parchment w-full max-w-xl p-4 sm:p-5 my-auto">
+      <div class="flex items-center justify-between border-b-4 border-[var(--wood-dark)] pb-3 mb-3">
+        <div class="flex items-center gap-2.5">
+          <div id="aboutModalBottleSlot" class="w-9 h-11 bg-[var(--parchment-panel)] border-2 border-[var(--wood-dark)] rounded p-0.5 flex items-center justify-center shrink-0"></div>
+          <h2 id="aboutModalTitle" class="font-pixel-display text-xs sm:text-sm">ABOUT THIS SITE</h2>
+        </div>
+        <button id="closeAboutModalBtn" aria-label="Close About Modal" class="pixel-btn pixel-btn-gold text-[10px] py-1 px-2.5">
+          X
+        </button>
+      </div>
+
+      <div class="pixel-panel-inner p-3.5 sm:p-4 space-y-3 text-xs leading-relaxed">
+        <p id="aboutMessageBody" class="whitespace-pre-line text-[var(--text-ink)]"></p>
+      </div>
+
+      <div class="mt-4 flex justify-end">
+        <button id="dismissAboutBtn" class="pixel-btn pixel-btn-leaf text-[8.5px] py-2 px-4">
+          BACK TO ALMANAC
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       5. TOAST NOTIFICATION BOX
+       ======================================================================== -->
+  <div id="pixelToast" class="fixed bottom-4 right-4 z-50 hidden pixel-wood-box text-[#f7ebd2] px-4 py-3 text-xs flex items-center gap-2.5 max-w-sm">
+    <span class="text-[#ffca3a] font-pixel-display text-[10px]">&#9733;</span>
+    <span id="pixelToastMsg">Copied!</span>
+  </div>
+
+  <!-- ========================================================================
+       6. JAVASCRIPT: ZENIN PIXEL BOTTLE SVG, 72-SCENT CATALOG & TAB LOGIC
+       ======================================================================== -->
+  <script>
+    /* ========================================================================
+       A. AFFILIATE LINKS & ENNUUBOY ABOUT MESSAGE
+       ======================================================================== */
+    const LINK_SAIKO = 'https://vt.tiktok.com/ZS95BL9MeEEHT-D3zJq/';
+    const LINK_CLASSIC_BATCH_1 = 'https://vt.tiktok.com/ZS95BNJsxyc2b-kdMzx/';
+    const LINK_CLASSIC_BATCH_2 = 'https://vt.tiktok.com/ZS95BFrDxopA7-fWL65/';
+
+    const ENNUUBOY_ABOUT_MESSAGE = `Hello fellow fragheads! I'm Ennuuboy, and like many of you, I fell deep into the fragrance rabbit hole over the past few months. I built this site for the PH fragrance community to make exploring our local houses easier, bringing together fragrance notes, inspired-by guides, real TikTok community reviews, and PH performance ratings (longevity, sillage, and projection) all in one place. Whether you're hunting for your next daily signature scent or comparing local dupes before checking out, I hope this directory helps you find your next bottle. (Disclosure: Some links on this site are affiliate links that help support this project at no extra cost to you!)
+
+Salamat doool!`;
+
+    /* ========================================================================
+       B. CUSTOM 32-BIT ZENIN PIXEL BOTTLE SVG & 16x16 NOTE SPRITE ENGINE
+       ======================================================================== */
+    const PixelArt = {
+      zeninBottle: (vibe, seriesOrLine, shortCode = 'ZENIN') => {
+        const tints = {
+          'Fresh/Citrus': { juice: '#dcf2c4', sheen: '#f4fce8' },
+          'Sweet/Vanilla': { juice: '#f6deb2', sheen: '#fff4de' },
+          'Woody/Oud': { juice: '#dfc29b', sheen: '#f5e6d1' },
+          'Floral/Powdery': { juice: '#f8d7e2', sheen: '#fff0f5' },
+          'Niche/Spicy': { juice: '#f0cfa3', sheen: '#fcf0de' }
+        };
+        const t = tints[vibe] || tints['Fresh/Citrus'];
+        const isSaiko = String(seriesOrLine).toLowerCase().includes('saiko');
+
+        const labelBg = isSaiko ? '#191716' : '#fdfbf7';
+        const labelBorder = isSaiko ? '#f5e6c8' : '#26211f';
+        const labelText = isSaiko ? '#f7ebd2' : '#191716';
+        const code = String(shortCode || 'ZENIN').toUpperCase().slice(0, 8);
+
+        return `
+          <svg viewBox="0 0 32 36" class="w-full h-full" shape-rendering="crispEdges">
+            <!-- Flared Octagonal Black Cap -->
+            <rect x="10" y="1" width="12" height="1" fill="#101010"/>
+            <rect x="8" y="2" width="16" height="3" fill="#1b1b1b"/>
+            <rect x="9" y="2" width="14" height="1" fill="#3d3d3d"/>
+            <rect x="9" y="5" width="14" height="1" fill="#101010"/>
+
+            <!-- Ribbed Black Cylindrical Collar -->
+            <rect x="11" y="6" width="10" height="5" fill="#171717"/>
+            <rect x="11" y="7" width="10" height="1" fill="#363636"/>
+            <rect x="11" y="9" width="10" height="1" fill="#363636"/>
+
+            <!-- Glass Bottle Outline -->
+            <rect x="7" y="11" width="18" height="1" fill="#26211f"/>
+            <rect x="6" y="12" width="1" height="21" fill="#26211f"/>
+            <rect x="25" y="12" width="1" height="21" fill="#26211f"/>
+            <rect x="7" y="33" width="18" height="2" fill="#26211f"/>
+
+            <!-- Perfume Juice & Glass Highlight -->
+            <rect x="7" y="12" width="18" height="19" fill="${t.juice}"/>
+            <rect x="8" y="13" width="2" height="17" fill="${t.sheen}"/>
+            <rect x="8" y="13" width="1" height="17" fill="#ffffff"/>
+
+            <!-- Thick Glass Base -->
+            <rect x="7" y="31" width="18" height="2" fill="#cbd5d8"/>
+            <rect x="8" y="31" width="16" height="1" fill="#ffffff"/>
+
+            <!-- Rectangular Zenin Label (Black for Saiko, White for Classic) -->
+            <rect x="10" y="15" width="12" height="13" fill="${labelBorder}"/>
+            <rect x="11" y="16" width="10" height="11" fill="${labelBg}"/>
+            <text x="16" y="20.4" text-anchor="middle" fill="${labelText}" font-family="monospace" font-size="3.1" font-weight="bold">ZENIN</text>
+            <rect x="12" y="21.8" width="8" height="0.8" fill="${labelText}" opacity="0.65"/>
+            <text x="16" y="25.4" text-anchor="middle" fill="${labelText}" font-family="monospace" font-size="2.5" font-weight="bold">${escapeHTML(code)}</text>
+          </svg>`;
+      },
+
+      noteSprite: (noteText) => {
+        const n = String(noteText || '').toLowerCase();
+        if (/(citrus|bergamot|grapefruit|lemon|mandarin|orange|yuzu|lime|citron)/.test(n)) {
+          return `<svg viewBox="0 0 12 12" class="w-3.5 h-3.5 shrink-0" shape-rendering="crispEdges">
+            <rect x="4" y="1" width="4" height="1" fill="#558b2f"/>
+            <rect x="3" y="2" width="6" height="8" fill="#ffca3a"/>
+            <rect x="2" y="4" width="8" height="4" fill="#ffca3a"/>
+            <rect x="4" y="3" width="2" height="2" fill="#fff3b0"/>
+          </svg>`;
+        }
+        if (/(mango|peach|pear|apple|fig|currant|berry|pomarose|plum|fruit)/.test(n)) {
+          return `<svg viewBox="0 0 12 12" class="w-3.5 h-3.5 shrink-0" shape-rendering="crispEdges">
+            <rect x="5" y="1" width="3" height="2" fill="#558b2f"/>
+            <rect x="3" y="3" width="6" height="7" fill="#ff595e"/>
+            <rect x="4" y="4" width="4" height="5" fill="#ff9f1c"/>
+            <rect x="4" y="4" width="1" height="2" fill="#ffffff"/>
+          </svg>`;
+        }
+        if (/(vanilla|tonka|honey|patisserie|sweet|sugar|rum|caramel|praline|toffee)/.test(n)) {
+          return `<svg viewBox="0 0 12 12" class="w-3.5 h-3.5 shrink-0" shape-rendering="crispEdges">
+            <rect x="3" y="2" width="2" height="8" fill="#4a2810"/>
+            <rect x="6" y="3" width="2" height="7" fill="#8f5722"/>
+            <rect x="2" y="7" width="8" height="3" fill="#ffca3a"/>
+          </svg>`;
+        }
+        if (/(rose|jasmine|violet|iris|orris|neroli|blossom|magnolia|peony|hibiscus|tiare|ylang|osmanthus|lavender|geranium|floral|cotton|mimosa|petalia)/.test(n)) {
+          return `<svg viewBox="0 0 12 12" class="w-3.5 h-3.5 shrink-0" shape-rendering="crispEdges">
+            <rect x="5" y="2" width="2" height="2" fill="#ff8fab"/>
+            <rect x="5" y="8" width="2" height="2" fill="#ff8fab"/>
+            <rect x="2" y="5" width="2" height="2" fill="#ff8fab"/>
+            <rect x="8" y="5" width="2" height="2" fill="#ff8fab"/>
+            <rect x="5" y="5" width="2" height="2" fill="#ffca3a"/>
+          </svg>`;
+        }
+        if (/(oud|wood|sandalwood|cedar|oakmoss|birch|leather|vetiver|patchouli|papyrus|cypress|fir|guaiac|cypriol|georgywood|akigalawood|clearwood|amberwood|suede|oak|moss|driftwood)/.test(n)) {
+          return `<svg viewBox="0 0 12 12" class="w-3.5 h-3.5 shrink-0" shape-rendering="crispEdges">
+            <rect x="3" y="3" width="6" height="6" fill="#8f5722"/>
+            <rect x="4" y="4" width="4" height="4" fill="#d49a5a"/>
+            <rect x="5" y="5" width="2" height="2" fill="#4a2810"/>
+          </svg>`;
+        }
+        if (/(tea|mint|sage|herbal|rosemary|thyme|angelica|artemisia|davana|juniper|petitgrain|leaf|green|basil|galbanum|oregano)/.test(n)) {
+          return `<svg viewBox="0 0 12 12" class="w-3.5 h-3.5 shrink-0" shape-rendering="crispEdges">
+            <rect x="5" y="2" width="2" height="8" fill="#558b2f"/>
+            <rect x="2" y="3" width="3" height="3" fill="#a1cf5d"/>
+            <rect x="7" y="4" width="3" height="3" fill="#88b849"/>
+          </svg>`;
+        }
+        if (/(ginger|pepper|cinnamon|cardamom|nutmeg|saffron|coffee|clove|coriander|cumin|fenugreek|anise|incense|frankincense|labdanum|benzoin|opoponax|tobacco)/.test(n)) {
+          return `<svg viewBox="0 0 12 12" class="w-3.5 h-3.5 shrink-0" shape-rendering="crispEdges">
+            <rect x="4" y="2" width="4" height="8" fill="#d84315"/>
+            <rect x="3" y="5" width="6" height="3" fill="#f4a261"/>
+            <rect x="5" y="3" width="2" height="2" fill="#ffca3a"/>
+          </svg>`;
+        }
+        if (/(water|mineral|salt|aldehyde|sand|aquatic|flint)/.test(n)) {
+          return `<svg viewBox="0 0 12 12" class="w-3.5 h-3.5 shrink-0" shape-rendering="crispEdges">
+            <rect x="5" y="2" width="2" height="2" fill="#72efdd"/>
+            <rect x="4" y="4" width="4" height="5" fill="#3a86ff"/>
+            <rect x="5" y="5" width="1" height="2" fill="#ffffff"/>
+          </svg>`;
+        }
+        return `<svg viewBox="0 0 12 12" class="w-3.5 h-3.5 shrink-0" shape-rendering="crispEdges">
+          <rect x="4" y="2" width="4" height="8" fill="#f5b041"/>
+          <rect x="3" y="4" width="6" height="4" fill="#f5b041"/>
+          <rect x="4" y="4" width="2" height="2" fill="#fff3b0"/>
+        </svg>`;
+      },
+
+      search: () => `
+        <svg viewBox="0 0 16 16" class="w-4 h-4" shape-rendering="crispEdges">
+          <rect x="4" y="2" width="5" height="1" fill="#4a2810"/>
+          <rect x="3" y="3" width="1" height="1" fill="#4a2810"/>
+          <rect x="9" y="3" width="1" height="1" fill="#4a2810"/>
+          <rect x="2" y="4" width="1" height="5" fill="#4a2810"/>
+          <rect x="10" y="4" width="1" height="5" fill="#4a2810"/>
+          <rect x="3" y="9" width="1" height="1" fill="#4a2810"/>
+          <rect x="9" y="9" width="1" height="1" fill="#4a2810"/>
+          <rect x="4" y="10" width="5" height="1" fill="#4a2810"/>
+          <rect x="10" y="10" width="2" height="2" fill="#8f5722"/>
+          <rect x="12" y="12" width="2" height="2" fill="#4a2810"/>
+        </svg>`,
+
+      sprout: () => `
+        <svg viewBox="0 0 16 16" class="w-4 h-4" shape-rendering="crispEdges">
+          <rect x="7" y="6" width="2" height="8" fill="#558b2f"/>
+          <rect x="3" y="4" width="4" height="3" fill="#a1cf5d"/>
+          <rect x="9" y="3" width="4" height="3" fill="#88b849"/>
+          <rect x="5" y="13" width="6" height="2" fill="#8f5722"/>
+        </svg>`
+    };
+
+    /* ========================================================================
+       C. COMPLETE 72-SCENT ZENIN PERFUMES CATALOG (NO PRICES OR STOCK)
+          - Saiko Series: 13 scents -> LINK_SAIKO
+          - Classic Line Batch 1: 40 scents -> LINK_CLASSIC_BATCH_1
+          - Classic Line Batch 2: 19 scents -> LINK_CLASSIC_BATCH_2
+       ======================================================================== */
+    function buildZeninCatalog() {
+      const saikoSeries = [
+        {
+          id: 'saiko-nara',
+          name: 'NARA',
+          inspiredBy: 'Sospiro Vibrato',
+          vibe: 'Fresh/Citrus',
+          bestTime: 'Day • Spring / Summer',
+          longevity: 8.5,
+          sillage: 8.5,
+          projection: 8.5,
+          notes: {
+            top: ['Grapefruit', 'Bergamot', 'Magnolia'],
+            middle: ['Ginger', 'Herbal Notes', 'Powdery Accord'],
+            base: ['Amber', 'Cedarwood', 'Musk', 'Patchouli']
+          },
+          consensus: 'Bright grapefruit and zesty ginger layered with powdery magnolia and warm amber-wood in Zenin’s Saiko Series.',
+          reviews: [
+            { author: '@fraghead_mnl', meta: 'TikTok & PH Fraghead • Oily skin', quote: 'Sparkling grapefruit + ginger fizz! Lasts 8+ hours on my polo through Manila heat.', helpful: 34 },
+            { author: '@zenin_collector', meta: 'Saiko Series Wearer', quote: 'Clean powdery drydown with zero harshness—super easy daily signature.', helpful: 21 }
+          ]
+        },
+        {
+          id: 'saiko-fuji',
+          name: 'FUJI',
+          inspiredBy: 'Ex Nihilo Blue Talisman',
+          vibe: 'Fresh/Citrus',
+          bestTime: 'Day & Night • All-Year',
+          longevity: 9.0,
+          sillage: 8.5,
+          projection: 8.5,
+          notes: {
+            top: ['Pear', 'Bergamot', 'Mandarin', 'Ginger'],
+            middle: ['Orange Blossom', 'Georgywood'],
+            base: ['Ambrofix', 'Musk', 'Akigalawood', 'Cedar']
+          },
+          consensus: 'Juicy pear and crisp ginger over modern ambrofix and akigalawood—strong tenacity in humid weather.',
+          reviews: [
+            { author: '@bgc_scents', meta: 'Office & Commute Wearer', quote: 'Crisp pear-ginger opening with strong staying power on clothes all day.', helpful: 39 }
+          ]
+        },
+        {
+          id: 'saiko-narita',
+          name: 'NARITA',
+          inspiredBy: 'Ex Nihilo Queening',
+          vibe: 'Floral/Powdery',
+          bestTime: 'Day • Aircon / Spring',
+          longevity: 8.0,
+          sillage: 7.5,
+          projection: 7.5,
+          notes: {
+            top: ['Apple', 'Cotton Flower', 'Cypress'],
+            middle: ['Orris', 'Rum', 'Saffron'],
+            base: ['Vanilla', 'Cashmeran', 'White Musk']
+          },
+          consensus: 'Airy cotton flower and powdery orris wrapped in warm rum-spiced vanilla and cashmeran.',
+          reviews: [
+            { author: '@cloudskin_ph', meta: 'Aircon / Indoor Wear', quote: 'Soft powdery orris and cozy vanilla-cashmeran drydown that feels plush.', helpful: 18 }
+          ]
+        },
+        {
+          id: 'saiko-fushimi',
+          name: 'FUSHIMI',
+          inspiredBy: 'BDK Parfums French Bouquet',
+          vibe: 'Floral/Powdery',
+          bestTime: 'Evening • Formal / Fall',
+          longevity: 8.5,
+          sillage: 8.0,
+          projection: 8.0,
+          notes: {
+            top: ['Bergamot', 'Coriander', 'Aldehydes'],
+            middle: ['Rose', 'Jasmine', 'Orange Blossom'],
+            base: ['Labdanum', 'Patchouli', 'Sandalwood', 'Tonka', 'Vetiver']
+          },
+          consensus: 'Classic aldehyde-floral bouquet grounded by resinous labdanum, tonka bean, and sandalwood.',
+          reviews: [
+            { author: '@aris_scents', meta: 'Evening Events', quote: 'Polished white-floral and amber-wood profile suited for formal nights.', helpful: 15 }
+          ]
+        },
+        {
+          id: 'saiko-gojo-tenjin',
+          name: 'GOJO TENJIN',
+          inspiredBy: 'Stéphane Humbert Lucas God of Fire',
+          vibe: 'Sweet/Vanilla',
+          bestTime: 'Day & Night • Summer',
+          longevity: 9.0,
+          sillage: 8.5,
+          projection: 8.5,
+          notes: {
+            top: ['Mango', 'Lemon', 'Pink Pepper', 'Ginger'],
+            middle: ['Coumarin', 'Jasmine', 'Dry Woods'],
+            base: ['Oud', 'Amber', 'Nagarmotha', 'Musk']
+          },
+          consensus: 'Juicy ripe mango and zesty ginger over dry woods and amber—one of the boldest tropical niche profiles.',
+          reviews: [
+            { author: '@mango_lover_mnl', meta: 'Oily skin • Day & Night', quote: 'Vibrant mango opening with ginger spice! Saiko line hits hard on projection.', helpful: 27 }
+          ]
+        },
+        {
+          id: 'saiko-kanazawa',
+          name: 'KANAZAWA',
+          inspiredBy: 'Goldfield & Banks Ingenious Ginger',
+          vibe: 'Fresh/Citrus',
+          bestTime: 'Day • Spring / Summer',
+          longevity: 8.0,
+          sillage: 8.0,
+          projection: 8.0,
+          notes: {
+            top: ['Ginger Flower', 'Bergamot', 'Mandarin'],
+            middle: ['Magnolia', 'Jasmine', 'Rose'],
+            base: ['Vanilla', 'Amber', 'Cashmeran', 'Sandalwood', 'Musk']
+          },
+          consensus: 'Fizzy mandarin and ginger blossom settling into creamy vanilla, sandalwood, and cashmeran.',
+          reviews: [
+            { author: '@kyle_qc', meta: 'Daytime Wearer', quote: 'Bright mandarin-ginger soda vibe that smooths out into warm vanilla-sandalwood.', helpful: 22 }
+          ]
+        },
+        {
+          id: 'saiko-shirakawa-go',
+          name: 'SHIRAKAWA GO',
+          inspiredBy: 'Le Labo Santal 33',
+          vibe: 'Woody/Oud',
+          bestTime: 'All-Day • Cool / Aircon',
+          longevity: 8.5,
+          sillage: 8.0,
+          projection: 8.0,
+          notes: {
+            top: ['Cardamom', 'Violet Accord'],
+            middle: ['Iris', 'Ambrox', 'Papyrus'],
+            base: ['Australian Sandalwood', 'Cedarwood', 'Leather', 'Musk']
+          },
+          consensus: 'Creamy Australian sandalwood, spiced cardamom, and subtle leather delivering a boutique woody aura.',
+          reviews: [
+            { author: '@arch_miguel', meta: 'Studio / Office', quote: 'Smooth sandalwood and cardamom with a clean drydown on cotton shirts.', helpful: 24 }
+          ]
+        },
+        {
+          id: 'saiko-fukuoka',
+          name: 'FUKUOKA',
+          inspiredBy: 'Guerlain Angélique Noire',
+          vibe: 'Sweet/Vanilla',
+          bestTime: 'Evening • Aircon / Rainy',
+          longevity: 8.5,
+          sillage: 7.5,
+          projection: 7.5,
+          notes: {
+            top: ['Angelica', 'Pear', 'Pink Pepper'],
+            middle: ['Jasmine', 'Caraway'],
+            base: ['Bourbon Vanilla', 'Angelica Seed', 'Cedarwood']
+          },
+          consensus: 'Green angelica and crisp pear contrasting with plush Bourbon vanilla for a distinctive niche profile.',
+          reviews: [
+            { author: '@pampanga_fraghead', meta: 'Aircon & Evening', quote: 'Green pear + Bourbon vanilla contrast smells distinct from typical sweet vanillas.', helpful: 29 }
+          ]
+        },
+        {
+          id: 'saiko-kiyowara',
+          name: 'KIYOWARA',
+          inspiredBy: 'Parfums de Marly Carlisle',
+          vibe: 'Niche/Spicy',
+          bestTime: 'Night • Formal / Cold',
+          longevity: 9.5,
+          sillage: 9.0,
+          projection: 8.5,
+          notes: {
+            top: ['Green Apple', 'Nutmeg', 'Saffron'],
+            middle: ['Tonka Bean', 'Osmanthus', 'Davana', 'Rose'],
+            base: ['Vanilla', 'Patchouli', 'Opoponax']
+          },
+          consensus: 'Rich spiced green apple, saffron, and tonka-patchouli powerhouse tailored for evening wear.',
+          reviews: [
+            { author: '@nightowl_makati', meta: 'Evening / Dinner', quote: 'Bold apple-spice and dark vanilla-patchouli warmth that lingers late into the night.', helpful: 25 }
+          ]
+        },
+        {
+          id: 'saiko-ronin',
+          name: 'RONIN',
+          inspiredBy: 'Parfums de Marly Percival',
+          vibe: 'Fresh/Citrus',
+          bestTime: 'Day • Office / Gym',
+          longevity: 8.5,
+          sillage: 8.0,
+          projection: 8.0,
+          notes: {
+            top: ['Mandarin', 'Bergamot', 'Lavender', 'Geranium'],
+            middle: ['Jasmine', 'Violet', 'Coriander', 'Cinnamon'],
+            base: ['Ambroxan', 'Balsam Fir', 'Clearwood', 'Musk']
+          },
+          consensus: 'Versatile aromatic citrus-lavender blue scent boosted by balsam fir and clean ambroxan.',
+          reviews: [
+            { author: '@daily_freshie', meta: 'Office Rotation', quote: 'Clean, energetic blue fragrance that works effortlessly for work or errands.', helpful: 19 }
+          ]
+        },
+        {
+          id: 'saiko-ojiya',
+          name: 'OJIYA',
+          inspiredBy: 'Frédéric Malle Acne Studios',
+          vibe: 'Floral/Powdery',
+          bestTime: 'Day • Spring / Office',
+          longevity: 8.0,
+          sillage: 7.5,
+          projection: 7.5,
+          notes: {
+            top: ['Aldehydes', 'Peach', 'Orange Blossom'],
+            middle: ['Rose', 'Violet', 'Peony'],
+            base: ['White Musk', 'Sandalwood', 'Incense', 'Vanilla']
+          },
+          consensus: 'Sparkling aldehydes and soft peach over clean floral-musk and creamy sandalwood-incense.',
+          reviews: [
+            { author: '@minimalist_scent', meta: 'Daytime Wearer', quote: 'Clean soapy peach aldehydes settling into a smooth sandalwood-vanilla finish.', helpful: 17 }
+          ]
+        },
+        {
+          id: 'saiko-chiba',
+          name: 'CHIBA',
+          inspiredBy: 'Guerlain Rose Barbare',
+          vibe: 'Floral/Powdery',
+          bestTime: 'Day & Night • Romantic',
+          longevity: 8.5,
+          sillage: 8.0,
+          projection: 7.5,
+          notes: {
+            top: ['Aldehydes', 'Pink Pepper'],
+            middle: ['Damask Rose', 'Fenugreek'],
+            base: ['Honey', 'Patchouli', 'Woody Notes']
+          },
+          consensus: 'Lush Damask rose drizzled with golden honey and grounded by earthy patchouli and woods.',
+          reviews: [
+            { author: '@rose_enthusiast', meta: 'Evening & Dates', quote: 'Rich honeyed rose with a warm woody-patchouli base—very refined.', helpful: 16 }
+          ]
+        },
+        {
+          id: 'saiko-hakanasa',
+          name: 'HAKANASA',
+          inspiredBy: 'Maison Crivelli Hibiscus Mahajád',
+          vibe: 'Floral/Powdery',
+          bestTime: 'Day & Night • Statement',
+          longevity: 9.5,
+          sillage: 9.0,
+          projection: 9.0,
+          notes: {
+            top: ['Hibiscus', 'Damask Rose', 'Spearmint'],
+            middle: ['Cassis', 'Cinnamon', 'Leather'],
+            base: ['Vanilla Bean', 'Ambrette Seeds', 'White Musk']
+          },
+          consensus: 'Vibrant hibiscus-rose and cassis with a cool spearmint lift over vanilla bean and soft leather.',
+          reviews: [
+            { author: '@bea_alabang', meta: 'Statement Wearer', quote: 'Loud projection! Sweet-tart hibiscus and creamy vanilla bean that lasts all day.', helpful: 31 }
+          ]
+        }
+      ].map(item => ({
+        ...item,
+        series: 'Saiko Series',
+        bottleSize: '50ML',
+        affiliateUrl: LINK_SAIKO
+      }));
+
+      const classicBatch1 = [
+        {
+          id: 'c1-asakusa',
+          name: 'Asakusa',
+          inspiredBy: "Guerlain L'Homme Idéal",
+          vibe: 'Sweet/Vanilla',
+          bestTime: 'Evening • Aircon / Date',
+          longevity: 8.0,
+          sillage: 7.5,
+          projection: 7.5,
+          notes: { top: ['Citrus', 'Rosemary', 'Orange Blossom'], middle: ['Almond', 'Tonka Bean'], base: ['Leather', 'Cedar', 'Vetiver'] },
+          consensus: 'Almond and tonka bean warmth over smooth leather, cedar, and vetiver.'
+        },
+        {
+          id: 'c1-okinawa',
+          name: 'Okinawa',
+          inspiredBy: 'Louis Vuitton Imagination',
+          vibe: 'Fresh/Citrus',
+          bestTime: 'Day • Summer / Office',
+          longevity: 8.5,
+          sillage: 8.0,
+          projection: 8.0,
+          notes: { top: ['Citron', 'Calabrian Bergamot', 'Sicilian Orange'], middle: ['Nigerian Ginger', 'Tunisian Neroli', 'Cinnamon'], base: ['Chinese Black Tea', 'Ambroxan', 'Guaiac Wood'] },
+          consensus: 'Citron and ginger opening settling into airy black tea and clean ambroxan.'
+        },
+        {
+          id: 'c1-miyazaki-sol',
+          name: 'Miyazaki Sol',
+          inspiredBy: 'Xerjoff Erba Pura',
+          vibe: 'Sweet/Vanilla',
+          bestTime: 'Day & Night • Summer',
+          longevity: 9.0,
+          sillage: 8.5,
+          projection: 8.5,
+          notes: { top: ['Sicilian Orange', 'Calabrian Bergamot', 'Lemon'], middle: ['Mediterranean Fruits'], base: ['White Musk', 'Madagascar Vanilla', 'Amber'] },
+          consensus: 'Juicy Mediterranean fruits over plush white musk, Madagascar vanilla, and amber.'
+        },
+        {
+          id: 'c1-tokyo',
+          name: 'Tokyo',
+          inspiredBy: 'Montblanc Explorer',
+          vibe: 'Woody/Oud',
+          bestTime: 'Day • Office / Versatile',
+          longevity: 8.0,
+          sillage: 7.5,
+          projection: 7.5,
+          notes: { top: ['Bergamot', 'Pink Pepper', 'Clary Sage'], middle: ['Haitian Vetiver', 'Leather'], base: ['Ambroxan', 'Akigalawood', 'Patchouli'] },
+          consensus: 'Crisp bergamot and woody ambroxan everyday option for office or casual wear.'
+        },
+        {
+          id: 'c1-kyoto',
+          name: 'Kyoto',
+          inspiredBy: 'Bleu de Chanel 2010 EDP',
+          vibe: 'Fresh/Citrus',
+          bestTime: 'Day & Night • All-Year',
+          longevity: 7.5,
+          sillage: 7.5,
+          projection: 7.5,
+          notes: { top: ['Grapefruit', 'Lemon', 'Mint', 'Pink Pepper'], middle: ['Ginger', 'Nutmeg', 'Jasmine'], base: ['Incense', 'Cedar', 'Sandalwood', 'Amber'] },
+          consensus: 'Praised by wearers for a crisp grapefruit-mint opening and clean cedar-incense drydown.',
+          customReviews: [
+            { author: 'V** (TikTok Wearer)', meta: 'Community Review', quote: 'Clean citrus opening that settles into a refreshing minty-woody drydown.', helpful: 44 }
+          ]
+        },
+        {
+          id: 'c1-nagato',
+          name: 'Nagato',
+          inspiredBy: 'Parfums de Marly Pegasus',
+          vibe: 'Sweet/Vanilla',
+          bestTime: 'Evening • Aircon / Cool',
+          longevity: 8.5,
+          sillage: 8.0,
+          projection: 8.0,
+          notes: { top: ['Heliotrope', 'Cumin', 'Bergamot'], middle: ['Bitter Almond', 'Lavender', 'Jasmine'], base: ['Vanilla', 'Sandalwood', 'Amber'] },
+          consensus: 'Creamy bitter almond, lavender, and vanilla that feels richer after resting.',
+          customReviews: [
+            { author: 'G**o (TikTok Wearer)', meta: 'Community Review', quote: 'Smooth almond-vanilla drydown with cozy sandalwood warmth.', helpful: 38 }
+          ]
+        },
+        {
+          id: 'c1-meteor-city',
+          name: 'Meteor City',
+          inspiredBy: 'Viktor&Rolf Spicebomb',
+          vibe: 'Niche/Spicy',
+          bestTime: 'Night • Rainy / Cold',
+          longevity: 8.5,
+          sillage: 8.0,
+          projection: 8.0,
+          notes: { top: ['Pink Pepper', 'Elemi', 'Bergamot', 'Grapefruit'], middle: ['Cinnamon', 'Saffron', 'Paprika'], base: ['Tobacco', 'Leather', 'Vetiver'] },
+          consensus: 'Spiced cinnamon, saffron, and warm tobacco built for cool nights and aircon spaces.'
+        },
+        {
+          id: 'c1-shibuya',
+          name: 'Shibuya',
+          inspiredBy: 'Creed Aventus',
+          vibe: 'Fresh/Citrus',
+          bestTime: 'Day & Night • All-Year',
+          longevity: 8.0,
+          sillage: 8.0,
+          projection: 8.0,
+          notes: { top: ['Pineapple', 'Bergamot', 'Blackcurrant', 'Apple'], middle: ['Birch', 'Patchouli', 'Moroccan Jasmine'], base: ['Oakmoss', 'Musk', 'Ambergris', 'Vanilla'] },
+          consensus: 'Pineapple-bergamot freshness balanced by smoky birch, oakmoss, and musk.'
+        },
+        {
+          id: 'c1-sendai',
+          name: 'Sendai',
+          inspiredBy: 'Creed Aventus (Fruity Batch)',
+          vibe: 'Fresh/Citrus',
+          bestTime: 'Day • Spring / Summer',
+          longevity: 8.0,
+          sillage: 8.0,
+          projection: 8.0,
+          notes: { top: ['Juicy Pineapple', 'Apple', 'Bergamot'], middle: ['Jasmine', 'Rose', 'Light Birch'], base: ['Ambergris', 'Vanilla', 'White Musk'] },
+          consensus: 'Juicy pineapple-forward batch profile suited for warm daytime wear.'
+        },
+        {
+          id: 'c1-shinjuku',
+          name: 'Shinjuku',
+          inspiredBy: 'Jean Paul Gaultier Ultra Male',
+          vibe: 'Sweet/Vanilla',
+          bestTime: 'Night • Party / Club',
+          longevity: 9.0,
+          sillage: 8.5,
+          projection: 8.5,
+          notes: { top: ['Pear', 'Lavender', 'Mint', 'Bergamot'], middle: ['Cinnamon', 'Clary Sage', 'Caraway'], base: ['Black Vanilla Husk', 'Amber', 'Cedar', 'Patchouli'] },
+          consensus: 'Sweet pear, cinnamon spice, and black vanilla husk for evening hangouts.'
+        },
+        {
+          id: 'c1-kamakura',
+          name: 'Kamakura',
+          inspiredBy: 'Louis Vuitton Afternoon Swim',
+          vibe: 'Fresh/Citrus',
+          bestTime: 'Day • Beach / Summer',
+          longevity: 7.0,
+          sillage: 7.5,
+          projection: 7.5,
+          notes: { top: ['Sicilian Orange', 'Bergamot', 'Mandarin'], middle: ['Ginger'], base: ['Ambergris'] },
+          consensus: 'Bright mandarin-orange citrus with crisp ginger and ambergris.'
+        },
+        {
+          id: 'c1-furano',
+          name: 'Furano',
+          inspiredBy: 'Louis Vuitton Symphony',
+          vibe: 'Fresh/Citrus',
+          bestTime: 'Day • Summer / Heat',
+          longevity: 7.5,
+          sillage: 7.5,
+          projection: 7.5,
+          notes: { top: ['Grapefruit', 'Bergamot'], middle: ['Fresh Ginger'], base: ['Clean Musk', 'Light Woods'] },
+          consensus: 'Popular Zenin citrus release pairing zesty grapefruit and ginger over clean musk.',
+          customReviews: [
+            { author: '$**i (TikTok Wearer)', meta: 'Community Review', quote: 'Clean grapefruit-ginger vibe with crisp presentation.', helpful: 51 }
+          ]
+        },
+        {
+          id: 'c1-soufrabi',
+          name: 'Soufrabi',
+          inspiredBy: 'Louis Vuitton Orage',
+          vibe: 'Woody/Oud',
+          bestTime: 'Day & Night • Rainy / Office',
+          longevity: 8.0,
+          sillage: 7.5,
+          projection: 7.5,
+          notes: { top: ['Bergamot', 'Grapefruit'], middle: ['Iris', 'Hedione', 'Pepper'], base: ['Java Vetiver', 'Patchouli', 'Iso E Super', 'White Musk'] },
+          consensus: 'Earthy Java vetiver and patchouli brightened by bergamot, iris, and pepper.'
+        },
+        {
+          id: 'c1-hakone',
+          name: 'Hakone',
+          inspiredBy: 'Nishane Hacivat',
+          vibe: 'Woody/Oud',
+          bestTime: 'Day & Night • All-Year',
+          longevity: 9.0,
+          sillage: 8.5,
+          projection: 8.5,
+          notes: { top: ['Pineapple', 'Grapefruit', 'Bergamot'], middle: ['Cedar', 'Patchouli', 'Jasmine'], base: ['Oakmoss', 'Clearwood'] },
+          consensus: 'Pineapple-grapefruit opening over dense oakmoss and cedarwood.'
+        },
+        {
+          id: 'c1-aomori',
+          name: 'Aomori',
+          inspiredBy: 'MFK Gentle Fluidity Silver',
+          vibe: 'Fresh/Citrus',
+          bestTime: 'Day • Office / Formal',
+          longevity: 8.0,
+          sillage: 7.5,
+          projection: 7.5,
+          notes: { top: ['Juniper Berries', 'Nutmeg'], middle: ['Coriander Seed'], base: ['Musk', 'Amber Woods', 'Vanilla'] },
+          consensus: 'Juniper berries and nutmeg over clean amber woods, musk, and soft vanilla.'
+        },
+        {
+          id: 'c1-ember-city',
+          name: 'Ember City',
+          inspiredBy: "Kilian Angels' Share",
+          vibe: 'Sweet/Vanilla',
+          bestTime: 'Night • Holiday / Cold',
+          longevity: 9.0,
+          sillage: 8.5,
+          projection: 8.5,
+          notes: { top: ['Cognac'], middle: ['Cinnamon', 'Tonka Bean', 'Oak'], base: ['Praline', 'Vanilla', 'Sandalwood'] },
+          consensus: 'Warm spiced cognac, cinnamon, and praline vanilla for cozy evenings.'
+        },
+        {
+          id: 'c1-harajuku',
+          name: 'Harajuku',
+          inspiredBy: 'YSL MYSLF',
+          vibe: 'Fresh/Citrus',
+          bestTime: 'Day & Night • Everyday',
+          longevity: 8.0,
+          sillage: 7.5,
+          projection: 7.5,
+          notes: { top: ['Calabrian Bergamot', 'Green Bergamot'], middle: ['Tunisian Orange Blossom'], base: ['Ambrofix', 'Patchouli'] },
+          consensus: 'Clean bergamot and orange blossom over modern ambrofix and patchouli.'
+        },
+        {
+          id: 'c1-water-7',
+          name: 'Water 7',
+          inspiredBy: 'Creed Silver Mountain Water',
+          vibe: 'Fresh/Citrus',
+          bestTime: 'Day • Summer / Gym',
+          longevity: 7.5,
+          sillage: 7.5,
+          projection: 7.5,
+          notes: { top: ['Bergamot', 'Mandarin Orange'], middle: ['Green Tea', 'Blackcurrant'], base: ['Musk', 'Petitgrain', 'Sandalwood', 'Galbanum'] },
+          consensus: 'Fresh green tea and blackcurrant over white musk, petitgrain, and sandalwood.'
+        },
+        {
+          id: 'c1-kaiso',
+          name: 'Kaiso',
+          inspiredBy: 'Amouage Interlude Man',
+          specialBadge: 'NOT SAFE TO BLIND BUY • SUPER NICHE',
+          vibe: 'Niche/Spicy',
+          bestTime: 'Night • Formal / Cold',
+          longevity: 9.5,
+          sillage: 9.0,
+          projection: 9.0,
+          notes: { top: ['Oregano', 'Pepper', 'Bergamot'], middle: ['Incense', 'Opoponax', 'Amber', 'Labdanum'], base: ['Agarwood (Oud)', 'Leather', 'Sandalwood', 'Patchouli'] },
+          consensus: 'Heavy incense-oregano and dark leather-oud niche composition—test/sample before blind buying.'
+        },
+        {
+          id: 'c1-ishigaki-island',
+          name: 'Ishigaki Island',
+          inspiredBy: 'Creed Virgin Island Water',
+          vibe: 'Fresh/Citrus',
+          bestTime: 'Day • Beach / Summer',
+          longevity: 7.0,
+          sillage: 7.5,
+          projection: 7.5,
+          notes: { top: ['Lime', 'Coconut', 'Sicilian Mandarin', 'Bergamot'], middle: ['Ginger', 'Ylang-Ylang', 'Jasmine'], base: ['White Rum', 'Sugar Cane', 'Musk'] },
+          consensus: 'Tropical lime, coconut, and white rum vibe suited for sunny days.'
+        },
+        {
+          id: 'c1-kagoshima',
+          name: 'Kagoshima',
+          inspiredBy: 'Nishane Wūlóng Chá',
+          vibe: 'Fresh/Citrus',
+          bestTime: 'Day • Heat / Spa / Office',
+          longevity: 8.0,
+          sillage: 7.5,
+          projection: 7.5,
+          notes: { top: ['Bergamot', 'Orange', 'Litsea Cubeba', 'Mandarin'], middle: ['Oolong Tea', 'Nutmeg'], base: ['Fig', 'Musk'] },
+          consensus: 'Crisp oolong tea with bright citrus and green fig for hot weather.'
+        },
+        {
+          id: 'c1-akihara',
+          name: 'Akihara',
+          inspiredBy: 'Parfums de Marly Althaïr',
+          vibe: 'Sweet/Vanilla',
+          bestTime: 'Evening • Date / Aircon',
+          longevity: 9.0,
+          sillage: 8.5,
+          projection: 8.5,
+          notes: { top: ['Cinnamon', 'Cardamom', 'Orange Blossom', 'Bergamot'], middle: ['Bourbon Vanilla', 'Elemi'], base: ['Praline', 'Musk', 'Ambroxan', 'Guaiac Wood'] },
+          consensus: 'Spiced Bourbon vanilla and praline brightened by orange blossom and bergamot.'
+        },
+        {
+          id: 'c1-ginza',
+          name: 'Ginza',
+          inspiredBy: 'Dior Gris Dior',
+          vibe: 'Floral/Powdery',
+          bestTime: 'Day & Night • Chic / Office',
+          longevity: 8.0,
+          sillage: 7.5,
+          projection: 7.5,
+          notes: { top: ['Bergamot', 'Grapefruit'], middle: ['Damask Rose', 'Strawberry', 'Jasmine'], base: ['Oakmoss', 'Patchouli', 'Sandalwood', 'Amber', 'Cedar'] },
+          consensus: 'Rose and oakmoss chypre balanced by sandalwood, amber, and cedar.'
+        },
+        {
+          id: 'c1-osaka',
+          name: 'Osaka',
+          inspiredBy: 'Diptyque Orphéon',
+          vibe: 'Floral/Powdery',
+          bestTime: 'Day • Clean Skin / Office',
+          longevity: 7.0,
+          sillage: 6.5,
+          projection: 6.5,
+          notes: { top: ['Juniper Berries', 'Clean Aldehydes'], middle: ['Jasmine', 'Powdery Accord'], base: ['Cedarwood', 'Tonka Bean', 'White Musk'] },
+          consensus: 'Clean powdery juniper-musk skin scent; best sprayed generously on fabric.',
+          customReviews: [
+            { author: 'u/Pitiful-Hedgehog5133', meta: 'PH Fraghead Community', quote: 'Clean powdery skin scent—around 3 hrs on skin and ~6 hrs on shirt with 6-8 sprays.', helpful: 29 }
+          ]
+        },
+        {
+          id: 'c1-sapporo',
+          name: 'Sapporo',
+          inspiredBy: 'Rasasi Hawas Ice',
+          vibe: 'Fresh/Citrus',
+          bestTime: 'Day • Summer / Commute',
+          longevity: 8.5,
+          sillage: 8.5,
+          projection: 8.5,
+          notes: { top: ['Frozen Apple', 'Italian Lemon', 'Mint', 'Star Anise'], middle: ['Plum', 'Orange Blossom', 'Cardamom'], base: ['Musk', 'Amber', 'Moss', 'Driftwood'] },
+          consensus: 'Sweet apple-plum freshness with cool mint suited for daytime wear.'
+        },
+        {
+          id: 'c1-to-ji',
+          name: 'To-ji',
+          inspiredBy: 'Jean Paul Gaultier Le Male Elixir',
+          vibe: 'Sweet/Vanilla',
+          bestTime: 'Night • Date / Party',
+          longevity: 9.0,
+          sillage: 8.5,
+          projection: 8.5,
+          notes: { top: ['Lavender', 'Mint'], middle: ['Vanilla', 'Benzoin'], base: ['Honey', 'Tonka Bean', 'Tobacco'] },
+          consensus: 'Honey, vanilla, and aromatic lavender-tobacco warmth for evening wear.'
+        },
+        {
+          id: 'c1-kanagawa',
+          name: 'Kanagawa',
+          inspiredBy: 'Parfums de Marly Layton',
+          vibe: 'Sweet/Vanilla',
+          bestTime: 'Evening • All-Year',
+          longevity: 8.5,
+          sillage: 8.0,
+          projection: 8.0,
+          notes: { top: ['Apple', 'Lavender', 'Bergamot', 'Mandarin'], middle: ['Geranium', 'Violet', 'Jasmine'], base: ['Vanilla', 'Cardamom', 'Sandalwood', 'Pepper', 'Patchouli'] },
+          consensus: 'Spiced apple and lavender settling into cardamom-vanilla woods.'
+        },
+        {
+          id: 'c1-namba',
+          name: 'Namba',
+          inspiredBy: 'Emporio Armani Stronger With You Intensely',
+          vibe: 'Sweet/Vanilla',
+          bestTime: 'Night • Date / Rainy',
+          longevity: 9.0,
+          sillage: 8.5,
+          projection: 8.5,
+          notes: { top: ['Pink Pepper', 'Juniper', 'Violet'], middle: ['Toffee', 'Cinnamon', 'Lavender', 'Sage'], base: ['Vanilla', 'Amber', 'Tonka Bean', 'Suede'] },
+          consensus: 'Toffee and cinnamon warmth over soft suede, amber, and vanilla.'
+        },
+        {
+          id: 'c1-skypiea',
+          name: 'Skypiea',
+          inspiredBy: 'MFK Aqua Celestia',
+          vibe: 'Fresh/Citrus',
+          bestTime: 'Day • Hot Weather',
+          longevity: 7.5,
+          sillage: 7.0,
+          projection: 7.0,
+          notes: { top: ['Lime', 'Mint', 'Blackcurrant', 'Neroli'], middle: ['Mimosa', 'Green Notes', 'Rose'], base: ['White Musk'] },
+          consensus: 'Light lime-mint and blackcurrant blossom over airy white musk.'
+        },
+        {
+          id: 'c1-nagoya',
+          name: 'Nagoya',
+          inspiredBy: 'Van Cleef & Arpels Thé Amara',
+          vibe: 'Fresh/Citrus',
+          bestTime: 'Day • Spring / Office',
+          longevity: 7.5,
+          sillage: 7.5,
+          projection: 7.5,
+          notes: { top: ['Bergamot', 'Pink Pepper', 'Peppermint'], middle: ['Green Tea', 'Rose', 'Sweet Pea'], base: ['White Musk', 'Cashmeran', 'Cedar'] },
+          consensus: 'Green tea, peppermint, and soft rose over white musk and cashmeran.'
+        },
+        {
+          id: 'c1-kodaji',
+          name: 'Kodaji',
+          inspiredBy: 'Amouage Reflection Man',
+          vibe: 'Floral/Powdery',
+          bestTime: 'Day & Night • Formal / Office',
+          longevity: 8.5,
+          sillage: 8.0,
+          projection: 8.0,
+          notes: { top: ['Rosemary', 'Red Pepper Berries', 'Bitter Orange Leaves'], middle: ['Neroli', 'Orris', 'Jasmine', 'Ylang-Ylang'], base: ['Sandalwood', 'Cedar', 'Vetiver', 'Patchouli'] },
+          consensus: 'Neroli-jasmine and powdery orris over smooth sandalwood and cedar.'
+        },
+        {
+          id: 'c1-nagato-koku',
+          name: 'Nagato Koku',
+          inspiredBy: 'Parfums de Marly Pegasus Exclusif',
+          vibe: 'Woody/Oud',
+          bestTime: 'Night • Formal / Cold',
+          longevity: 9.0,
+          sillage: 8.5,
+          projection: 8.5,
+          notes: { top: ['Cardamom', 'Heliotrope', 'Pink Pepper', 'Bergamot'], middle: ['Bitter Almond', 'Lavender', 'Jasmine', 'Geranium'], base: ['Vanilla', 'Guaiac Wood', 'Oud', 'Sandalwood', 'Amber'] },
+          consensus: 'Woodier take on Pegasus with guaiac wood, cardamom, and oud alongside almond-vanilla.'
+        },
+        {
+          id: 'c1-chikusa',
+          name: 'Chikusa',
+          inspiredBy: 'Van Cleef & Arpels Néroli Amara',
+          vibe: 'Floral/Powdery',
+          bestTime: 'Day • Spring / Summer',
+          longevity: 7.5,
+          sillage: 7.5,
+          projection: 7.5,
+          notes: { top: ['Bergamot', 'Mandarin', 'Italian Lemon', 'Pink Pepper'], middle: ['Orange Blossom', 'Cypress', 'Pear'], base: ['Neroli', 'White Musk'] },
+          consensus: 'Bright neroli and citrus blossoms over clean white musk.'
+        },
+        {
+          id: 'c1-edo',
+          name: 'EDO',
+          inspiredBy: 'Roja Parfums Elysium Pour Homme',
+          vibe: 'Fresh/Citrus',
+          bestTime: 'Day • Summer / Office',
+          longevity: 8.0,
+          sillage: 8.0,
+          projection: 8.0,
+          notes: { top: ['Grapefruit', 'Lemon', 'Bergamot', 'Lime', 'Thyme'], middle: ['Vetiver', 'Juniper Berries', 'Blackcurrant', 'Apple'], base: ['Ambergris', 'Cedarwood', 'Leather', 'Vanilla'] },
+          consensus: 'Crisp grapefruit and vetiver freshie with juniper and ambergris.'
+        },
+        {
+          id: 'c1-areta-niwa',
+          name: 'Areta Niwa',
+          inspiredBy: 'YSL Tuxedo / The Tux',
+          vibe: 'Niche/Spicy',
+          bestTime: 'Evening • Formal / Date',
+          longevity: 8.5,
+          sillage: 8.0,
+          projection: 8.0,
+          notes: { top: ['Violet Leaf', 'Bergamot', 'Coriander'], middle: ['Rose', 'Black Pepper', 'Lily-of-the-Valley'], base: ['Ambergris', 'Patchouli', 'Bourbon Vanilla'] },
+          consensus: 'Black pepper, rose, and patchouli balanced by Bourbon vanilla and ambergris.'
+        },
+        {
+          id: 'c1-ashikaga',
+          name: 'Ashikaga',
+          inspiredBy: 'Ex Nihilo Fleur Narcotique',
+          vibe: 'Floral/Powdery',
+          bestTime: 'Day • Spring / Brunch',
+          longevity: 8.0,
+          sillage: 8.0,
+          projection: 8.0,
+          notes: { top: ['Lychee', 'Bergamot', 'Peach'], middle: ['Peony', 'Orange Blossom', 'Jasmine', 'Petalia'], base: ['Musk', 'Moss', 'Woody Notes'] },
+          consensus: 'Lychee and peach opening blooming into peony and clean musky woods.'
+        },
+        {
+          id: 'c1-shikoku',
+          name: 'Shikoku',
+          inspiredBy: 'Initio Side Effect',
+          vibe: 'Niche/Spicy',
+          bestTime: 'Night • Date / Club',
+          longevity: 9.0,
+          sillage: 8.5,
+          projection: 8.5,
+          notes: { top: ['Cinnamon Bark', 'Rum'], middle: ['Tobacco', 'Saffron'], base: ['Sandalwood', 'Hedione', 'Vanilla'] },
+          consensus: 'Spiced rum, cinnamon, and tobacco warmth layered over sandalwood and vanilla.'
+        },
+        {
+          id: 'c1-miyama',
+          name: 'Miyama',
+          inspiredBy: 'Louis Vuitton Météore',
+          vibe: 'Fresh/Citrus',
+          bestTime: 'Day • Office / Heat',
+          longevity: 8.0,
+          sillage: 8.0,
+          projection: 8.0,
+          notes: { top: ['Calabrian Bergamot', 'Sicilian Mandarin', 'Orange'], middle: ['Tunisian Neroli', 'Pink Pepper', 'Cardamom', 'Nutmeg'], base: ['Java Vetiver', 'Clean Musk'] },
+          consensus: 'Mandarin and neroli freshness spiced with pink pepper over Java vetiver and musk.'
+        },
+        {
+          id: 'c1-shirahama',
+          name: 'Shirahama',
+          inspiredBy: 'Louis Vuitton Pacific Chill',
+          vibe: 'Fresh/Citrus',
+          bestTime: 'Day • Summer / Resort',
+          longevity: 8.0,
+          sillage: 7.5,
+          projection: 7.5,
+          notes: { top: ['Citron', 'Orange', 'Mint', 'Lemon', 'Blackcurrant'], middle: ['Apricot', 'Basil', 'Coriander', 'May Rose'], base: ['Fig', 'Dates', 'Ambrette'] },
+          consensus: 'Mint-citron and apricot freshness with fig and dates for warm days.'
+        },
+        {
+          id: 'c1-tottori',
+          name: 'Tottori',
+          inspiredBy: "Hermès Terre d'Hermès",
+          vibe: 'Woody/Oud',
+          bestTime: 'Day • Office / Formal',
+          longevity: 8.5,
+          sillage: 8.0,
+          projection: 8.0,
+          notes: { top: ['Orange', 'Grapefruit'], middle: ['Pepper', 'Pelargonium', 'Flint'], base: ['Vetiver', 'Cedar', 'Patchouli', 'Benzoin'] },
+          consensus: 'Bitter orange and mineral flint over earthy vetiver, cedar, and benzoin.'
+        }
+      ].map(item => ({
+        ...item,
+        series: 'Classic Line Batch 1',
+        bottleSize: '50ML',
+        affiliateUrl: LINK_CLASSIC_BATCH_1,
+        reviews: item.customReviews || [
+          {
+            author: '@zenin_fraghead',
+            meta: 'Classic Line Batch 1 • 50ML',
+            quote: `${item.name} captures the ${item.inspiredBy} profile cleanly for everyday wear.`,
+            helpful: 14
+          }
+        ]
+      }));
+
+      const classicBatch2 = [
+        {
+          id: 'c2-yamagata',
+          name: 'YAMAGATA',
+          inspiredBy: 'YSL Y EDP',
+          specialBadge: '1K+ SOLD',
+          vibe: 'Fresh/Citrus',
+          bestTime: 'Day & Night • All-Year',
+          longevity: 8.5,
+          sillage: 8.5,
+          projection: 8.5,
+          notes: {
+            top: ['Apple', 'Ginger', 'Bergamot'],
+            middle: ['Sage', 'Juniper Berries', 'Geranium'],
+            base: ['Amberwood', 'Tonka Bean', 'Cedar', 'Vetiver', 'Olibanum']
+          },
+          consensus: 'Top-selling 50ML Classic Line pick with crisp apple, ginger, and sage over amberwood and tonka.',
+          customReviews: [
+            { author: '@daily_commuter_ph', meta: '1K+ Sold Pick • 50ML', quote: 'Crisp apple-sage Y EDP profile that holds up well for daily work and school.', helpful: 62 },
+            { author: '@mark_qc', meta: 'TikTok Wearer', quote: 'Easy everyday scent with clean woody-amber drydown.', helpful: 28 }
+          ]
+        },
+        {
+          id: 'c2-satake',
+          name: 'SATAKE',
+          inspiredBy: 'Parfums de Marly Sedley',
+          vibe: 'Fresh/Citrus',
+          bestTime: 'Day • Summer / Gym',
+          longevity: 8.0,
+          sillage: 8.0,
+          projection: 8.0,
+          notes: {
+            top: ['Lemon', 'Mint', 'Bergamot', 'Grapefruit', 'Mandarin'],
+            middle: ['Lavender', 'Rosemary', 'Geranium', 'Olibanum'],
+            base: ['Ambroxan', 'Sandalwood', 'Cedar', 'Cashmeran', 'Vetiver', 'Patchouli']
+          },
+          consensus: 'Lemon-mint and sparkling citrus over ambroxan, sandalwood, and cashmeran.'
+        },
+        {
+          id: 'c2-otaru',
+          name: 'OTARU',
+          inspiredBy: 'Valentino Uomo Born in Roma',
+          vibe: 'Woody/Oud',
+          bestTime: 'Day & Night • Date / Casual',
+          longevity: 8.0,
+          sillage: 8.0,
+          projection: 8.0,
+          notes: {
+            top: ['Mineral Notes', 'Violet Leaf', 'Salt'],
+            middle: ['Ginger', 'Sage'],
+            base: ['Woody Notes', 'Vetiver']
+          },
+          consensus: 'Mineral-salt and violet leaf freshness spiced with ginger over woody vetiver.'
+        },
+        {
+          id: 'c2-kushiro',
+          name: 'KUSHIRO',
+          inspiredBy: 'Louis Vuitton City of Stars',
+          vibe: 'Fresh/Citrus',
+          bestTime: 'Day & Night • Summer',
+          longevity: 8.0,
+          sillage: 7.5,
+          projection: 7.5,
+          notes: {
+            top: ['Blood Orange', 'Lemon', 'Red Mandarin', 'Bergamot', 'Lime'],
+            middle: ['Tiare Flower'],
+            base: ['Powdery Notes', 'Musk', 'Sandalwood']
+          },
+          consensus: 'Citrus burst blending into tiare flower, powdery notes, musk, and sandalwood.'
+        },
+        {
+          id: 'c2-shimazu',
+          name: 'SHIMAZU',
+          inspiredBy: 'Roja Parfums Sweetie Aoud',
+          vibe: 'Sweet/Vanilla',
+          bestTime: 'Night • Formal / Cold',
+          longevity: 9.0,
+          sillage: 8.5,
+          projection: 8.5,
+          notes: {
+            top: ['Artemisia', 'Bergamot'],
+            middle: ['Patisserie Accord', 'Rose'],
+            base: ['Agarwood (Oud)', 'Cardamom', 'Gurjan Balsam', 'Frankincense', 'Cumin', 'Cedar', 'Amyris', 'Labdanum', 'Cypriol']
+          },
+          consensus: 'Sweet patisserie accord and rose layered over agarwood, cardamom, frankincense, and resins.'
+        },
+        {
+          id: 'c2-amago',
+          name: 'AMAGO',
+          inspiredBy: 'Roja Parfums Amber Aoud',
+          vibe: 'Woody/Oud',
+          bestTime: 'Night • Formal / Special',
+          longevity: 9.5,
+          sillage: 9.0,
+          projection: 8.5,
+          notes: {
+            top: ['Bergamot', 'Lime', 'Lemon'],
+            middle: ['Rose', 'Fig', 'Ylang-Ylang', 'Jasmine'],
+            base: ['Agarwood (Oud)', 'Ambergris', 'Saffron', 'Cinnamon', 'Birch', 'Civet', 'Oakmoss', 'Sandalwood', 'Musk', 'Orris']
+          },
+          consensus: 'Rose and fig with saffron and cinnamon anchored by agarwood, ambergris, and woods.'
+        },
+        {
+          id: 'c2-echizen',
+          name: 'ECHIZEN',
+          inspiredBy: "Louis Vuitton L'Immensité",
+          vibe: 'Fresh/Citrus',
+          bestTime: 'Day • Office / Summer',
+          longevity: 8.5,
+          sillage: 8.0,
+          projection: 8.0,
+          notes: {
+            top: ['Grapefruit', 'Ginger', 'Bergamot'],
+            middle: ['Water Notes', 'Sage', 'Rosemary', 'Geranium'],
+            base: ['Ambroxan', 'Amber', 'Labdanum']
+          },
+          consensus: 'Grapefruit and ginger over aquatic notes, herbs, and warm amber-ambroxan.'
+        },
+        {
+          id: 'c2-izu',
+          name: 'IZU',
+          inspiredBy: 'Louis Vuitton On The Beach',
+          vibe: 'Fresh/Citrus',
+          bestTime: 'Day • Summer / Coastal',
+          longevity: 7.5,
+          sillage: 7.5,
+          projection: 7.5,
+          notes: {
+            top: ['Yuzu', 'Neroli'],
+            middle: ['Thyme', 'Rosemary', 'Pink Pepper', 'Cloves', 'Sand'],
+            base: ['Cypress']
+          },
+          consensus: 'Yuzu and neroli with aromatic herbs, warm sand, and coastal cypress.'
+        },
+        {
+          id: 'c2-gunma',
+          name: 'GUNMA',
+          inspiredBy: 'Parfums de Marly Greenley',
+          vibe: 'Fresh/Citrus',
+          bestTime: 'Day • Spring / Summer',
+          longevity: 8.0,
+          sillage: 8.0,
+          projection: 8.0,
+          notes: {
+            top: ['Green Apple', 'Calabrian Bergamot', 'Mandarin Orange'],
+            middle: ['Petitgrain', 'Cedar', 'Cashmeran', 'Pomarose', 'Violet'],
+            base: ['Oakmoss', 'Musk', 'Amberwood']
+          },
+          consensus: 'Green apple and mandarin over cedar, cashmeran, oakmoss, and amberwood.'
+        },
+        {
+          id: 'c2-keisei',
+          name: 'KEISEI',
+          inspiredBy: 'Matiere Premiere Radical Rose',
+          vibe: 'Floral/Powdery',
+          bestTime: 'Evening • Formal / Date',
+          longevity: 9.0,
+          sillage: 8.5,
+          projection: 8.5,
+          notes: {
+            top: ['Saffron', 'Sichuan Pepper'],
+            middle: ['Centifolia Rose Absolute'],
+            base: ['Patchouli', 'Labdanum']
+          },
+          consensus: 'Saffron and Sichuan pepper over Centifolia rose, patchouli, and labdanum.'
+        },
+        {
+          id: 'c2-pippu-town',
+          name: 'PIPPU TOWN',
+          inspiredBy: 'Matiere Premiere Parisian Musc',
+          vibe: 'Woody/Oud',
+          bestTime: 'All-Day • Clean / Office',
+          longevity: 8.5,
+          sillage: 7.5,
+          projection: 7.5,
+          notes: {
+            top: ['Fig Leaf', 'Ambrette Seed'],
+            middle: ['Virginia Cedar'],
+            base: ['Ambroxan', 'Musk']
+          },
+          consensus: 'Fig leaf and ambrette seed with Virginia cedar over clean ambroxan and musk.'
+        },
+        {
+          id: 'c2-mikkabi',
+          name: 'MIKKABI',
+          inspiredBy: 'Matiere Premiere Neroli Oranger',
+          vibe: 'Floral/Powdery',
+          bestTime: 'Day • Spring / Summer',
+          longevity: 8.0,
+          sillage: 7.5,
+          projection: 7.5,
+          notes: {
+            top: ['Bergamot', 'Neroli'],
+            middle: ['Tunisian Orange Blossom'],
+            base: ['Ylang-Ylang', 'Musk']
+          },
+          consensus: 'Bergamot, neroli, and Tunisian orange blossom over ylang-ylang and musk.'
+        },
+        {
+          id: 'c2-ikebana',
+          name: 'IKEBANA',
+          inspiredBy: 'Matiere Premiere French Flower',
+          vibe: 'Floral/Powdery',
+          bestTime: 'Day & Night • Spring',
+          longevity: 8.5,
+          sillage: 8.5,
+          projection: 8.0,
+          notes: {
+            top: ['Nigerian Ginger', 'Pear'],
+            middle: ['Tuberose Absolute', 'Chinese Tea Leaf'],
+            base: ['Ambroxan']
+          },
+          consensus: 'Ginger and pear opening into tuberose absolute, Chinese tea leaf, and ambroxan.'
+        },
+        {
+          id: 'c2-higashi',
+          name: 'HIGASHI',
+          inspiredBy: 'Matiere Premiere Falcon Leather',
+          vibe: 'Woody/Oud',
+          bestTime: 'Night • Formal / Cold',
+          longevity: 9.0,
+          sillage: 8.5,
+          projection: 8.5,
+          notes: {
+            top: ['Saffron', 'Labdanum'],
+            middle: ['Birch Tar'],
+            base: ['Benzoin', 'Agarwood (Oud)']
+          },
+          consensus: 'Saffron and labdanum with smoky birch tar over benzoin and agarwood.'
+        },
+        {
+          id: 'c2-obanazawa',
+          name: 'OBANAZAWA',
+          inspiredBy: 'Matiere Premiere Encens Suave',
+          vibe: 'Niche/Spicy',
+          bestTime: 'Night • Rainy / Aircon',
+          longevity: 9.0,
+          sillage: 8.5,
+          projection: 8.0,
+          notes: {
+            top: ['Coffee', 'Madagascar Vanilla'],
+            middle: ['Somalian Incense'],
+            base: ['Benzoin', 'Labdanum']
+          },
+          consensus: 'Coffee and Madagascar vanilla paired with Somalian incense, benzoin, and labdanum.'
+        },
+        {
+          id: 'c2-yakushima',
+          name: 'YAKUSHIMA',
+          inspiredBy: "Matiere Premiere Bois d'Ébène",
+          vibe: 'Woody/Oud',
+          bestTime: 'Day & Night • All-Year',
+          longevity: 8.5,
+          sillage: 8.0,
+          projection: 8.0,
+          notes: {
+            top: ['Juniper Berry'],
+            middle: ['Guaiac Wood'],
+            base: ['Patchouli', 'Cypriol']
+          },
+          consensus: 'Juniper berry over guaiac wood, patchouli, and cypriol.'
+        },
+        {
+          id: 'c2-kirishima',
+          name: 'KIRISHIMA',
+          inspiredBy: 'Kryptonite',
+          vibe: 'Fresh/Citrus',
+          bestTime: 'Day & Night • Versatile',
+          longevity: 8.5,
+          sillage: 8.0,
+          projection: 8.0,
+          notes: {
+            top: ['Crisp Citrus', 'Green Apple'],
+            middle: ['Aromatic Spices', 'Lavender'],
+            base: ['Amberwood', 'Clean Musk']
+          },
+          consensus: 'Crisp citrus and green apple with aromatic spices over amberwood and musk.'
+        },
+        {
+          id: 'c2-otomo',
+          name: 'OTOMO',
+          inspiredBy: 'Parfums de Marly Oajan',
+          vibe: 'Sweet/Vanilla',
+          bestTime: 'Night • Holiday / Cold',
+          longevity: 9.0,
+          sillage: 8.5,
+          projection: 8.5,
+          notes: {
+            top: ['Cinnamon', 'Honey', 'Osmanthus'],
+            middle: ['Benzoin', 'Labdanum', 'Ambergris', 'Artemisia'],
+            base: ['Vanilla', 'Tonka Bean', 'Patchouli', 'Musk']
+          },
+          consensus: 'Cinnamon, honey, and osmanthus over benzoin, vanilla, tonka bean, and patchouli.'
+        },
+        {
+          id: 'c2-hojo',
+          name: 'HOJO',
+          inspiredBy: 'Parfums de Marly Herod',
+          vibe: 'Niche/Spicy',
+          bestTime: 'Night • Date / Aircon',
+          longevity: 9.0,
+          sillage: 8.0,
+          projection: 8.0,
+          notes: {
+            top: ['Cinnamon', 'Pepperwood'],
+            middle: ['Tobacco Leaf', 'Incense', 'Osmanthus', 'Labdanum'],
+            base: ['Vanilla', 'Iso E Super', 'Cedar', 'Musk', 'Cypriol', 'Vetiver']
+          },
+          consensus: 'Cinnamon and tobacco leaf with incense over vanilla, cedar, and vetiver.'
+        }
+      ].map(item => ({
+        ...item,
+        series: 'Classic Line Batch 2',
+        bottleSize: '50ML',
+        affiliateUrl: LINK_CLASSIC_BATCH_2,
+        reviews: item.customReviews || [
+          {
+            author: '@zenin_collector',
+            meta: 'Classic Line Batch 2 • 50ML',
+            quote: `${item.name} (${item.inspiredBy}) comes in a 50ML Zenin flacon with rich oil concentration.`,
+            helpful: 16
+          }
+        ]
+      }));
+
+      return [...saikoSeries, ...classicBatch1, ...classicBatch2];
+    }
+
+    const ZENIN_CATALOG = buildZeninCatalog();
+
+    /* ========================================================================
+       D. APPLICATION STATE (ACTIVE TAB, LIGHT/DARK THEME & FILTERS)
+       ======================================================================== */
+    const state = {
+      activeTab: 'catalog', // 'catalog' | 'houses'
+      selectedId: 'c2-yamagata',
+      searchQuery: '',
+      selectedSeries: 'ALL',
+      selectedVibe: 'ALL',
+      sortBy: 'featured',
+      theme: 'light'
+    };
+
+    /* ========================================================================
+       E. HELPERS & SILENT VISUAL-ONLY MIST PARTICLE SPRITZ
+       ======================================================================== */
+    function escapeHTML(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('pixelToast');
+      const msgEl = document.getElementById('pixelToastMsg');
+      msgEl.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2400);
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      temp.setAttribute('readonly', '');
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast('Link: ' + text);
+      }
+      document.body.removeChild(temp);
+    }
+
+    function triggerVisualMistSpritz(containerEl, vibe) {
+      if (!containerEl) return;
+      const palette = {
+        'Fresh/Citrus': ['#a1cf5d', '#ffca3a', '#ffffff'],
+        'Sweet/Vanilla': ['#f5b041', '#ffe8c2', '#ffffff'],
+        'Woody/Oud': ['#d49a5a', '#ffca3a', '#ffffff'],
+        'Floral/Powdery': ['#ff8fab', '#ffd6e0', '#ffffff'],
+        'Niche/Spicy': ['#ff595e', '#ffca3a', '#ffffff']
+      };
+      const colors = palette[vibe] || palette['Fresh/Citrus'];
+
+      for (let i = 0; i < 16; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'mist-particle';
+        dot.style.left = '56%';
+        dot.style.top = '18%';
+        dot.style.backgroundColor = colors[i % colors.length];
+        dot.style.border = '1px solid #4a2810';
+        const mx = 22 + Math.random() * 52;
+        const my = -30 + Math.random() * 44;
+        dot.style.setProperty('--mx', `${mx}px`);
+        dot.style.setProperty('--my', `${my}px`);
+        containerEl.appendChild(dot);
+        setTimeout(() => dot.remove(), 750);
+      }
+    }
+
+    function getFilteredCatalog() {
+      const q = state.searchQuery.trim().toLowerCase();
+
+      const filtered = ZENIN_CATALOG.filter(item => {
+        if (state.selectedSeries !== 'ALL' && item.series !== state.selectedSeries) return false;
+        if (state.selectedVibe !== 'ALL' && item.vibe !== state.selectedVibe) return false;
+
+        if (q) {
+          const allNotes = [
+            ...(item.notes.top || []),
+            ...(item.notes.middle || []),
+            ...(item.notes.base || [])
+          ].join(' ').toLowerCase();
+          const haystack = `${item.name} ${item.inspiredBy} ${item.series} ${item.vibe} ${allNotes} ${item.consensus}`.toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        if (state.sortBy === 'longevity') return b.longevity - a.longevity;
+        if (state.sortBy === 'sillage') return b.sillage - a.sillage;
+        if (state.sortBy === 'projection') return b.projection - a.projection;
+        if (state.sortBy === 'nameAsc') return a.name.localeCompare(b.name);
+        const aTop = a.specialBadge === '1K+ SOLD' ? 1 : 0;
+        const bTop = b.specialBadge === '1K+ SOLD' ? 1 : 0;
+        return bTop - aTop;
+      });
+
+      return filtered;
+    }
+
+    /* ========================================================================
+       F. RENDERING FUNCTIONS
+       ======================================================================== */
+    function renderStaticUI() {
+      document.getElementById('headerLogoSlot').innerHTML = PixelArt.zeninBottle('Fresh/Citrus', 'Saiko Series', 'ZENIN');
+      document.getElementById('searchHeaderIconSlot').innerHTML = PixelArt.search();
+      document.getElementById('sproutIconSlot').innerHTML = PixelArt.sprout();
+      document.getElementById('zeninHouseCrestSlot').innerHTML = PixelArt.zeninBottle('Fresh/Citrus', 'Saiko Series', 'ZENIN');
+      document.getElementById('aboutModalBottleSlot').innerHTML = PixelArt.zeninBottle('Sweet/Vanilla', 'Saiko Series', 'ENNUUBOY');
+      document.getElementById('aboutMessageBody').textContent = ENNUUBOY_ABOUT_MESSAGE;
+    }
+
+    function setActiveTab(tab) {
+      state.activeTab = tab === 'houses' ? 'houses' : 'catalog';
+
+      const catalogView = document.getElementById('catalogView');
+      const housesView = document.getElementById('housesView');
+      const tabCatalogBtn = document.getElementById('tabCatalogBtn');
+      const tabHousesBtn = document.getElementById('tabHousesBtn');
+
+      if (state.activeTab === 'houses') {
+        catalogView.classList.add('hidden');
+        housesView.classList.remove('hidden');
+        tabHousesBtn.classList.add('active-tab');
+        tabCatalogBtn.classList.remove('active-tab');
+      } else {
+        housesView.classList.add('hidden');
+        catalogView.classList.remove('hidden');
+        tabCatalogBtn.classList.add('active-tab');
+        tabHousesBtn.classList.remove('active-tab');
+      }
+    }
+
+    function applyTheme(theme) {
+      state.theme = theme === 'dark' ? 'dark' : 'light';
+      document.body.setAttribute('data-theme', state.theme);
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        const active = btn.getAttribute('data-set-theme') === state.theme;
+        if (active) {
+          btn.classList.add('bg-[#88b849]', 'text-[#221911]');
+          btn.classList.remove('text-[#f7ebd2]');
+        } else {
+          btn.classList.remove('bg-[#88b849]', 'text-[#221911]');
+          btn.classList.add('text-[#f7ebd2]');
+        }
+      });
+    }
+
+    function renderSidebar() {
+      document.querySelectorAll('.series-filter-btn').forEach(btn => {
+        btn.classList.toggle('active-filter', btn.getAttribute('data-series') === state.selectedSeries);
+      });
+
+      const vibes = ['ALL', 'Fresh/Citrus', 'Sweet/Vanilla', 'Woody/Oud', 'Floral/Powdery', 'Niche/Spicy'];
+      document.getElementById('vibeFilterList').innerHTML = vibes.map(v => {
+        const active = state.selectedVibe === v;
+        return `
+          <button
+            data-vibe="${escapeHTML(v)}"
+            class="vibe-filter-btn pixel-btn pixel-btn-parchment ${active ? 'active-filter' : ''} text-[7.5px] py-1.5 px-2"
+          >
+            ${v === 'ALL' ? 'All Vibes' : escapeHTML(v)}
+          </button>`;
+      }).join('');
+
+      const hasActiveFilter =
+        state.searchQuery.trim() !== '' ||
+        state.selectedSeries !== 'ALL' ||
+        state.selectedVibe !== 'ALL';
+
+      document.getElementById('resetFiltersBtn').classList.toggle('hidden', !hasActiveFilter);
+    }
+
+    function renderShelf() {
+      const items = getFilteredCatalog();
+      const grid = document.getElementById('fragranceGrid');
+      const summary = document.getElementById('shelfSummaryText');
+
+      summary.textContent = `${items.length} of ${ZENIN_CATALOG.length} scents`;
+
+      if (items.length === 0) {
+        grid.innerHTML = `
+          <div class="pixel-panel-inner p-6 text-center space-y-2">
+            <p class="font-pixel-display text-[10px]">NO MATCHING SCENTS</p>
+            <p class="text-xs text-[var(--text-muted)]">Try another search keyword or reset your filters.</p>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map(item => {
+        const selected = item.id === state.selectedId;
+        const isSaiko = item.series === 'Saiko Series';
+        const longPct = Math.min(100, Math.round((item.longevity / 10) * 100));
+
+        return `
+          <article data-id="${escapeHTML(item.id)}" class="fragrance-card pixel-card p-2.5 flex items-start gap-3 ${selected ? 'selected' : ''}">
+            <div class="w-14 h-16 shrink-0 bg-[var(--parchment-panel)] border-2 border-[var(--wood-dark)] rounded p-1 flex items-center justify-center">
+              ${PixelArt.zeninBottle(item.vibe, item.series, item.name)}
+            </div>
+
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-1 flex-wrap">
+                <span class="font-pixel-display text-[7px] px-1.5 py-0.5 rounded ${isSaiko ? 'bg-[#191716] text-[#ffca3a]' : 'bg-[var(--wood-mid)] text-[#f7ebd2]'}">
+                  ${escapeHTML(item.series)}
+                </span>
+              </div>
+
+              <h3 class="font-bold text-xs sm:text-sm leading-tight mt-1 truncate">
+                ${escapeHTML(item.name)} <span class="text-[10px] text-[var(--text-muted)]">(${escapeHTML(item.bottleSize)})</span>
+              </h3>
+
+              <p class="text-[11px] text-[var(--text-muted)] truncate">
+                OG: <span class="font-bold">${escapeHTML(item.inspiredBy)}</span>
+              </p>
+
+              ${item.specialBadge ? `
+                <div class="mt-1">
+                  <span class="inline-block font-pixel-display text-[6.5px] px-1.5 py-0.5 rounded ${item.specialBadge.includes('NOT SAFE') ? 'bg-[var(--accent-berry)] text-white' : 'bg-[var(--accent-gold)] text-[#2b180c]'}">
+                    ${escapeHTML(item.specialBadge)}
+                  </span>
+                </div>
+              ` : ''}
+
+              <div class="flex items-center justify-between gap-2 mt-1.5">
+                <span class="text-[10px] font-bold text-[var(--text-muted)]">${escapeHTML(item.vibe)}</span>
+                <span class="text-[10px] text-[var(--text-muted)] truncate">${escapeHTML(item.bestTime.split('•')[0].trim())}</span>
+              </div>
+
+              <div class="mt-1 flex items-center gap-2">
+                <span class="font-pixel-display text-[6.5px] text-[var(--text-muted)] shrink-0">LONGEVITY</span>
+                <div class="pixel-meter-track flex-1 !h-2">
+                  <div class="pixel-meter-fill bg-[var(--accent-leaf)]" style="width: ${longPct}%"></div>
+                </div>
+                <span class="font-vt text-xs font-bold shrink-0">${item.longevity}/10</span>
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    function renderDetailPane() {
+      const panel = document.getElementById('detailPanel');
+      const item = ZENIN_CATALOG.find(f => f.id === state.selectedId) || ZENIN_CATALOG[0];
+      if (!item) return;
+
+      const isSaiko = item.series === 'Saiko Series';
+      const longPct = Math.min(100, Math.round((item.longevity / 10) * 100));
+      const sillPct = Math.min(100, Math.round((item.sillage / 10) * 100));
+      const projPct = Math.min(100, Math.round((item.projection / 10) * 100));
+
+      panel.innerHTML = `
+        <!-- BOTTLE SHOWCASE & AFFILIATE CTA -->
+        <div class="pixel-panel-inner p-3 sm:p-4">
+          <div class="flex items-start gap-3.5">
+            <div class="flex flex-col items-center gap-1.5 shrink-0">
+              <div id="flaconShowcaseBox" class="relative w-20 h-24 sm:w-24 sm:h-28 bg-[var(--parchment-bg)] border-4 border-[var(--wood-dark)] rounded p-1.5 flex items-center justify-center shadow overflow-visible">
+                ${PixelArt.zeninBottle(item.vibe, item.series, item.name)}
+              </div>
+              <button id="spritzFlaconBtn" class="pixel-btn pixel-btn-parchment text-[7px] py-1 px-2 w-full" title="Visual Atomizer Mist Preview">
+                &#128168; SPRITZ
+              </button>
+            </div>
+
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="font-pixel-display text-[7.5px] px-2 py-0.5 rounded ${isSaiko ? 'bg-[#191716] text-[#ffca3a]' : 'bg-[var(--wood-dark)] text-[#ffca3a]'}">
+                  ${escapeHTML(item.series.toUpperCase())}
+                </span>
+              </div>
+
+              <h2 class="font-pixel-display text-xs sm:text-sm mt-2 leading-snug">
+                ${escapeHTML(item.name)} <span class="font-vt text-lg text-[var(--text-muted)]">(${escapeHTML(item.bottleSize)})</span>
+              </h2>
+
+              <div class="mt-1.5 inline-block bg-[var(--parchment-bg)] border-2 border-[var(--wood-light)] px-2 py-0.5 rounded text-xs font-bold">
+                Inspired By: <span class="text-[var(--accent-leaf)]">${escapeHTML(item.inspiredBy)}</span>
+              </div>
+
+              ${item.specialBadge ? `
+                <div class="mt-1.5">
+                  <span class="inline-block font-pixel-display text-[7.5px] px-2 py-1 rounded ${item.specialBadge.includes('NOT SAFE') ? 'bg-[var(--accent-berry)] text-white' : 'bg-[var(--accent-gold)] text-[#2b180c]'}">
+                    ${escapeHTML(item.specialBadge)}
+                  </span>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+
+          <div class="mt-3.5 pt-3 border-t-2 border-[var(--wood-light)] flex flex-col sm:flex-row gap-2">
+            <a
+              href="${escapeHTML(item.affiliateUrl)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="pixel-btn pixel-btn-gold flex-1 text-center py-2.5"
+            >
+              <span>&#128722; BUY ON TIKTOK SHOP</span>
+            </a>
+            <button
+              id="copyLinkBtn"
+              data-url="${escapeHTML(item.affiliateUrl)}"
+              class="pixel-btn pixel-btn-parchment py-2.5"
+            >
+              <span>&#128203; COPY LINK</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- OLFACTORY PYRAMID -->
+        <div class="pixel-panel-inner p-3">
+          <div class="flex items-center justify-between gap-2 mb-2 flex-wrap">
+            <h3 class="font-pixel-display text-[9.5px]">&#127807; OLFACTORY PYRAMID</h3>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="font-pixel-display text-[7px] px-2 py-0.5 rounded bg-[var(--parchment-bg)] border border-[var(--wood-light)]">
+                ${escapeHTML(item.bestTime)}
+              </span>
+              <span class="font-pixel-display text-[7px] px-2 py-0.5 rounded bg-[var(--accent-leaf)] text-[#f7ebd2]">
+                ${escapeHTML(item.vibe)}
+              </span>
+            </div>
+          </div>
+
+          <div class="space-y-2 text-xs">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="font-pixel-display text-[7.5px] w-14 shrink-0 text-[var(--text-muted)]">TOP:</span>
+              ${(item.notes.top || []).map(n => `
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[var(--parchment-bg)] border-2 border-[var(--wood-light)] font-bold">
+                  ${PixelArt.noteSprite(n)}
+                  <span>${escapeHTML(n)}</span>
+                </span>`).join('')}
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="font-pixel-display text-[7.5px] w-14 shrink-0 text-[var(--text-muted)]">MID:</span>
+              ${(item.notes.middle || []).map(n => `
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[var(--parchment-bg)] border-2 border-[var(--wood-light)] font-bold">
+                  ${PixelArt.noteSprite(n)}
+                  <span>${escapeHTML(n)}</span>
+                </span>`).join('')}
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="font-pixel-display text-[7.5px] w-14 shrink-0 text-[var(--text-muted)]">BASE:</span>
+              ${(item.notes.base || []).map(n => `
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[var(--parchment-bg)] border-2 border-[var(--wood-light)] font-bold">
+                  ${PixelArt.noteSprite(n)}
+                  <span>${escapeHTML(n)}</span>
+                </span>`).join('')}
+            </div>
+          </div>
+        </div>
+
+        <!-- PH PERFORMANCE BARS -->
+        <div class="pixel-panel-inner p-3 space-y-2.5">
+          <h3 class="font-pixel-display text-[9.5px]">&#128202; PH PERFORMANCE RATINGS</h3>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <span>&#9203; Longevity</span>
+              <span>${item.longevity}/10</span>
+            </div>
+            <div class="pixel-meter-track">
+              <div class="pixel-meter-fill bg-[var(--accent-leaf)]" style="width: ${longPct}%"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <span>&#127788; Sillage</span>
+              <span>${item.sillage}/10</span>
+            </div>
+            <div class="pixel-meter-track">
+              <div class="pixel-meter-fill bg-[var(--accent-gold)]" style="width: ${sillPct}%"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <span>&#128227; Projection</span>
+              <span>${item.projection}/10</span>
+            </div>
+            <div class="pixel-meter-track">
+              <div class="pixel-meter-fill bg-[var(--accent-berry)]" style="width: ${projPct}%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TIKTOK SUMMARY & COMMUNITY REVIEWS -->
+        <div class="pixel-panel-inner p-3 space-y-2.5">
+          <h3 class="font-pixel-display text-[9.5px]">&#128172; TIKTOK SUMMARY &amp; COMMUNITY REVIEWS</h3>
+
+          <p class="text-xs leading-relaxed bg-[var(--parchment-bg)] p-2.5 rounded border-2 border-[var(--wood-light)]">
+            ${escapeHTML(item.consensus)}
+          </p>
+
+          <div class="space-y-2">
+            ${(item.reviews || []).map(r => `
+              <div class="bg-[var(--parchment-bg)] p-2.5 rounded border-2 border-[var(--wood-light)] text-xs space-y-1">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <span class="font-bold">${escapeHTML(r.author)}</span>
+                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-[var(--parchment-panel)] border border-[var(--wood-light)] text-[var(--text-muted)]">
+                    ${escapeHTML(r.meta)}
+                  </span>
+                </div>
+                <p class="leading-snug">"${escapeHTML(r.quote)}"</p>
+                <div class="text-[10px] text-[var(--text-muted)] font-bold">
+                  &#127793; ${r.helpful || 10} helpful
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('spritzFlaconBtn').addEventListener('click', () => {
+        triggerVisualMistSpritz(document.getElementById('flaconShowcaseBox'), item.vibe);
+      });
+
+      document.getElementById('copyLinkBtn').addEventListener('click', (e) => {
+        const url = e.currentTarget.getAttribute('data-url');
+        copyTextToClipboard(url, `Copied link for ${item.name}!`);
+      });
+    }
+
+    function renderAll() {
+      renderSidebar();
+      renderShelf();
+      renderDetailPane();
+    }
+
+    /* ========================================================================
+       G. EVENT BINDINGS & INITIALIZATION
+       ======================================================================== */
+    function toggleAboutModal(show) {
+      const modal = document.getElementById('aboutModal');
+      if (show) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      } else {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function bindEvents() {
+      // Tab Switcher: Catalog vs Fragrance Houses
+      document.getElementById('tabCatalogBtn').addEventListener('click', () => setActiveTab('catalog'));
+      document.getElementById('tabHousesBtn').addEventListener('click', () => setActiveTab('houses'));
+      document.getElementById('browseZeninCatalogBtn').addEventListener('click', () => setActiveTab('catalog'));
+
+      // About This Site Modal
+      document.getElementById('openAboutModalBtn').addEventListener('click', () => toggleAboutModal(true));
+      document.getElementById('closeAboutModalBtn').addEventListener('click', () => toggleAboutModal(false));
+      document.getElementById('dismissAboutBtn').addEventListener('click', () => toggleAboutModal(false));
+      document.getElementById('aboutModal').addEventListener('click', (e) => {
+        if (e.target.id === 'aboutModal') toggleAboutModal(false);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          const modal = document.getElementById('aboutModal');
+          if (!modal.classList.contains('hidden')) toggleAboutModal(false);
+        }
+      });
+
+      // Light / Dark Theme Toggle
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          applyTheme(btn.getAttribute('data-set-theme'));
+        });
+      });
+
+      // Series Filter
+      document.getElementById('seriesFilterList').addEventListener('click', (e) => {
+        const btn = e.target.closest('.series-filter-btn');
+        if (!btn) return;
+        state.selectedSeries = btn.getAttribute('data-series');
+        renderAll();
+      });
+
+      // Accord / Vibe Filter
+      document.getElementById('vibeFilterList').addEventListener('click', (e) => {
+        const btn = e.target.closest('.vibe-filter-btn');
+        if (!btn) return;
+        state.selectedVibe = btn.getAttribute('data-vibe');
+        renderAll();
+      });
+
+      // Search & Sort
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      searchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
+        renderSidebar();
+        renderShelf();
+      });
+
+      clearSearchBtn.addEventListener('click', () => {
+        state.searchQuery = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        renderSidebar();
+        renderShelf();
+      });
+
+      document.getElementById('sortSelect').addEventListener('change', (e) => {
+        state.sortBy = e.target.value;
+        renderShelf();
+      });
+
+      document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+        state.searchQuery = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        state.selectedSeries = 'ALL';
+        state.selectedVibe = 'ALL';
+        state.sortBy = 'featured';
+        document.getElementById('sortSelect').value = 'featured';
+        renderAll();
+      });
+
+      // Shelf Card Selection
+      document.getElementById('fragranceGrid').addEventListener('click', (e) => {
+        const card = e.target.closest('.fragrance-card');
+        if (!card) return;
+        state.selectedId = card.getAttribute('data-id');
+        renderShelf();
+        renderDetailPane();
+        if (window.innerWidth < 1024) {
+          document.getElementById('detailPanel').scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderStaticUI();
+      applyTheme(state.theme);
+      setActiveTab(state.activeTab);
+      bindEvents();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
