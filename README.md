@@ -1,0 +1,2 @@
+# ennuuboy-almanac
+Hi!
